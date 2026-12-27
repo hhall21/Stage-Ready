@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import DropdownDetails from '@/components/DropdownDetails.vue';
+import ChartCursor from '@/components/ChartCursor.vue';
 import { computed } from 'vue';
 import { displayDate } from '@/lib/tracker-api';
 import type { WeightPoint } from '@/lib/tracker-api';
@@ -14,24 +15,34 @@ const range = computed(() => {
         max = Math.max(...values);
     return { min: min - 0.25, max: max + 0.25 };
 });
+const readings = computed(() =>
+    props.points.map((point) => ({
+        date: point.date,
+        value:
+            point.average_kg === null
+                ? 'No readings'
+                : `${point.average_kg.toFixed(2)} kg · ${point.readings} ${point.readings === 1 ? 'reading' : 'readings'}`,
+        y:
+            point.average_kg === null
+                ? null
+                : (range.value.max - point.average_kg) /
+                  (range.value.max - range.value.min),
+    })),
+);
 const segments = computed(() => {
     const paths: string[] = [];
     let path = '';
-    props.points.forEach((point, index) => {
-        if (point.average_kg === null) {
-            if (path) paths.push(path);
+    readings.value.forEach((point, index) => {
+        if (point.y === null) {
+            if (path) paths.push(path + ' h0');
             path = '';
             return;
         }
         const x = 35 + (index / Math.max(1, props.points.length - 1)) * 630;
-        const y =
-            160 -
-            ((point.average_kg - range.value.min) /
-                (range.value.max - range.value.min)) *
-                125;
+        const y = 35 + point.y * 125;
         path += (path ? ' L ' : 'M ') + x.toFixed(2) + ' ' + y.toFixed(2);
     });
-    if (path) paths.push(path);
+    if (path) paths.push(path + ' h0');
     return paths;
 });
 const delta = computed(() => current.value?.change_from_7_days_ago_kg);
@@ -76,44 +87,51 @@ const trend = computed(() =>
                 <p>{{ trend }}</p>
             </div>
         </div>
-        <svg
-            v-if="observed.length"
-            class="trend-chart"
-            viewBox="0 0 700 205"
-            role="img"
-            :aria-label="
-                'Rolling seven-day bodyweight trend. Current average: ' +
-                (current?.average_kg ?? 'no readings') +
-                ' kilograms. ' +
-                trend
-            "
-        >
-            <path
-                d="M35 160H665M35 97H665M35 35H665"
-                fill="none"
-                stroke="#292929"
+        <div v-if="observed.length" class="reading-chart">
+            <div class="reading-scale">
+                <span>{{ range.max.toFixed(1) }} kg</span>
+                <span>{{ range.min.toFixed(1) }} kg</span>
+            </div>
+            <svg
+                class="trend-chart"
+                viewBox="35 35 630 125"
+                preserveAspectRatio="none"
+                role="img"
+                :aria-label="
+                    'Rolling seven-day bodyweight trend. Current average: ' +
+                    (current?.average_kg ?? 'no readings') +
+                    ' kilograms. ' +
+                    trend
+                "
+            >
+                <path
+                    d="M35 160H665M35 97H665M35 35H665"
+                    fill="none"
+                    stroke="var(--line)"
+                    vector-effect="non-scaling-stroke"
+                />
+                <path
+                    v-for="(path, index) in segments"
+                    :key="index"
+                    class="chart-trace"
+                    :d="path"
+                    stroke="var(--accent)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    vector-effect="non-scaling-stroke"
+                    stroke-width="2.5"
+                    fill="none"
+                />
+            </svg>
+            <div class="reading-dates">
+                <span>{{ displayDate(points[0].date) }}</span>
+                <span>{{ displayDate(points[points.length - 1].date) }}</span>
+            </div>
+            <ChartCursor
+                label="Inspect daily bodyweight averages"
+                :readings="readings"
             />
-            <path
-                v-for="(path, index) in segments"
-                :key="index"
-                :d="path"
-                stroke="white"
-                stroke-width="2.5"
-                fill="none"
-            />
-            <text x="35" y="192" fill="white" font-size="11">
-                {{ displayDate(points[0].date) }}
-            </text>
-            <text x="665" y="192" fill="white" text-anchor="end" font-size="11">
-                {{ displayDate(points[points.length - 1].date) }}
-            </text>
-            <text x="35" y="20" fill="white" font-size="10">
-                {{ range.max.toFixed(1) }} kg
-            </text>
-            <text x="35" y="176" fill="white" font-size="10">
-                {{ range.min.toFixed(1) }} kg
-            </text>
-        </svg>
+        </div>
         <p v-else class="form-help">
             Recorded bodyweights will appear here. Add a bodyweight to a daily
             check-in to start the trend.

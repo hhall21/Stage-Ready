@@ -30,8 +30,12 @@ async function resetPassword() {
 }
 </script>
 <template>
-    <AuthShell title="Reset password" heading="CHOOSE A&#10;NEW PASSWORD.">
-        <form class="auth-fields" @submit.prevent="resetPassword">
+    <AuthShell
+        title="Reset password"
+        heading="Choose a new password"
+        back-to-login
+    >
+        <form class="account-fields" @submit.prevent="resetPassword">
             <p v-if="error" class="notice" role="alert">
                 {{ error }}
                 <Link href="/forgot-password" class="text-link"
@@ -58,7 +62,7 @@ async function resetPassword() {
             /></label>
             <p id="password-help" class="form-help">
                 Use at least 12 characters, with uppercase and lowercase letters
-                and a number. Maximum 72 bytes; accented characters and emoji
+                and a number. Maximum 72 bytes. Accented characters and emoji
                 use more than one byte.
             </p>
             <label
@@ -72,7 +76,6 @@ async function resetPassword() {
             /></label>
             <button class="button" :disabled="busy">
                 {{ busy ? 'Updating…' : 'Update password' }}
-                <span aria-hidden="true">↗</span>
             </button>
         </form>
     </AuthShell>

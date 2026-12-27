@@ -43,13 +43,17 @@ async function sendLink() {
 }
 </script>
 <template>
-    <AuthShell title="Forgot password" heading="LET’S GET YOU&#10;BACK IN.">
-        <p class="form-help">
+    <AuthShell
+        title="Forgot password"
+        heading="Forgot your password?"
+        back-to-login
+    >
+        <p class="auth-intro">
             Enter your account email and we’ll send you a link to choose a new
             password.
         </p>
         <p v-if="success" class="notice" role="status">{{ success }}</p>
-        <form class="auth-fields" @submit.prevent="sendLink">
+        <form class="account-fields" @submit.prevent="sendLink">
             <p v-if="error" class="notice" role="alert">{{ error }}</p>
             <label
                 >Email address<input
@@ -57,6 +61,7 @@ async function sendLink() {
                     type="email"
                     autocomplete="email"
                     maxlength="255"
+                    placeholder="you@example.com"
                     required
             /></label>
             <button class="button" :disabled="busy || retryIn > 0">
@@ -67,7 +72,6 @@ async function sendLink() {
                           ? `Try again in ${retryIn}s`
                           : 'Send reset link'
                 }}
-                <span aria-hidden="true">↗</span>
             </button>
         </form>
     </AuthShell>

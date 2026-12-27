@@ -1,0 +1,1251 @@
+/* Signed-in workspaces share controls, type and colour with the public site. */
+.dashboard-layout {
+    grid-template-columns: 15.75rem minmax(0, 1fr);
+    min-height: calc(100svh - var(--header-height));
+    align-items: stretch;
+}
+.dashboard-layout .sidebar {
+    display: block;
+    padding: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+}
+.workspace-nav {
+    position: sticky;
+    top: 0;
+    max-height: 100svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2rem 1rem;
+}
+.workspace-nav nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+}
+.workspace-nav :is(button, svg) {
+    flex-shrink: 0;
+}
+.workspace-nav svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.workspace-nav nav button {
+    min-height: 46px;
+    padding: 11px 12px;
+    gap: 12px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition:
+        color 160ms,
+        background-color 160ms;
+}
+.workspace-nav nav button[data-section='clients'],
+.workspace-nav nav button[data-section='handover']:not(:only-child) {
+    margin-top: 18px;
+}
+.workspace-nav nav button:is(.active, :hover:not(:disabled)) {
+    background: var(--raised);
+    color: var(--text);
+}
+.workspace-nav nav button.active,
+.workspace-nav nav button.active:hover:not(:disabled) {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 650;
+}
+.workspace-nav .client-count {
+    margin-left: auto;
+    font-size: 0.875rem;
+}
+.workspace-nav .sidebar-bottom {
+    margin: 2rem 12px 0;
+    border-top: 1px solid var(--line);
+    padding: 0;
+}
+.workspace-nav .sidebar-bottom .jordan-quote {
+    color: var(--muted);
+}
+.workspace-nav .sidebar-bottom .jordan-quote blockquote {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    letter-spacing: normal;
+}
+.workspace-nav .sidebar-bottom figcaption {
+    font-size: 0.8125rem;
+}
+.workspace-menu {
+    display: none;
+}
+.workspace-menu[aria-expanded='true'] svg:last-child {
+    transform: rotate(180deg);
+}
+.dashboard-main,
+.admin-page {
+    --sheet-padding: 1.625rem;
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.dashboard-main {
+    padding: 2rem clamp(1.5rem, 3.6vw, 4rem) 5rem;
+    max-width: 84rem;
+}
+.workspace-heading,
+.admin-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin: 0 0 1.75rem;
+}
+.workspace-heading h1,
+.admin-heading h1 {
+    margin: 0;
+    font: 700 3.5rem/0.98 var(--font-display);
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+.workspace-heading .workspace-date,
+.admin-heading p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+.workspace-date time {
+    white-space: nowrap;
+}
+.workspace-date span {
+    color: var(--text);
+}
+.workspace-heading .client-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    width: min(100%, 18rem);
+    margin: 0;
+}
+.workspace-heading .client-picker label {
+    font-size: 0.875rem;
+}
+.workspace-heading .client-picker :is(select, .dropdown-select) {
+    max-width: none;
+}
+.dashboard-main :is(h2, h3, h4),
+.admin-page :is(h2, h3) {
+    margin: 0 0 0.75rem;
+    line-height: 1.22;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+}
+.dashboard-main h2,
+.admin-page h2 {
+    font-size: 1.375rem;
+}
+.dashboard-main h3,
+.admin-page h3 {
+    font-size: 1.1875rem;
+}
+.dashboard-main h4 {
+    font-size: 1.0625rem;
+}
+.dashboard-main .section-bar {
+    gap: 0.75rem 1.25rem;
+    margin-block: 0 1.25rem;
+}
+.dashboard-main .section-bar > div > :is(h2, h3) {
+    margin-bottom: 0.375rem;
+}
+.dashboard-main .eyebrow {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.045em;
+}
+.dashboard-main :is(.form-help, .loading-message, .empty-state),
+.admin-page .form-help {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+.dashboard-main :is(.form-help, .record-notes) {
+    max-width: 74ch;
+}
+.dashboard-main .panel > label:has(> input[type='date']) {
+    max-width: 20rem;
+}
+.dashboard-main label {
+    gap: 0.5rem;
+    align-content: start;
+    font-size: 0.9375rem;
+}
+.dashboard-main .button {
+    min-height: 46px;
+    max-width: 100%;
+    padding: 0.6875rem 1.125rem;
+    gap: 1rem;
+    font-size: 0.9375rem;
+}
+.dashboard-main .button-small {
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+}
+:is(.dashboard-main, .admin-page) .action-danger {
+    color: var(--danger);
+}
+.dashboard-main :is(.panel, .workout-record, .checkin-record) {
+    min-width: 0;
+    padding: var(--sheet-padding);
+    margin: 0 0 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    scroll-margin-top: 1.5rem;
+}
+.dashboard-main :is(.workout-record, .checkin-record) {
+    margin-bottom: 1rem;
+}
+.dashboard-main
+    .panel
+    :is(.form-actions, .section-bar, .record-notes):last-child {
+    margin-bottom: 0;
+}
+.dashboard-main .form-actions {
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0;
+}
+.dashboard-main .form-grid {
+    gap: 1.25rem;
+}
+.dashboard-main .form-grid > *,
+.dashboard-main .row-actions > * {
+    min-width: 0;
+}
+.dashboard-main .form-grid label > .form-help {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+.dashboard-main .empty-state:not(.panel) {
+    padding: 1.5rem 0;
+    margin-bottom: 1rem;
+}
+.dashboard-main .empty-state .button {
+    margin-top: 1rem;
+}
+.dashboard-main .empty-state h2 {
+    color: var(--text);
+}
+.dashboard-main .status-pill,
+.admin-status,
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--raised);
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.dashboard-main .status-pill.complete,
+.admin-status:not(.inactive) {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 10%, var(--surface));
+}
+.dashboard-main .workout-summary {
+    gap: 0.625rem 1.5rem;
+    padding: 1.125rem 0;
+}
+.dashboard-main .workout-summary h3 {
+    margin-bottom: 4px;
+}
+.dashboard-main .workout-summary p {
+    color: var(--muted);
+}
+.dashboard-main .checkin-values {
+    gap: 1rem 2rem;
+}
+.dashboard-main .checkin-values span {
+    gap: 0.25rem;
+    color: var(--muted);
+}
+.dashboard-main .checkin-values strong {
+    color: var(--text);
+    font-weight: 600;
+}
+.dashboard-main .pagination {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.dashboard-main .pagination button {
+    padding: 0.5rem 1rem;
+    min-height: 44px;
+    border-radius: 6px;
+    border-color: var(--control-line);
+}
+.dashboard-main .pagination button:hover:not(:disabled) {
+    background: var(--raised);
+}
+.dashboard-main .record-notes {
+    margin-top: 0.875rem;
+}
+.dashboard-main .record-notes + h3 {
+    margin-top: 1.5rem;
+}
+.dashboard-main .posing-intro {
+    margin-top: 1.25rem;
+}
+.dashboard-main .pose-placeholder {
+    color: var(--muted);
+    background: var(--raised);
+    border-radius: 6px;
+}
+.dashboard-main .pose-card img {
+    background: var(--surface);
+}
+.dashboard-main .pose-file-label input::file-selector-button {
+    background: var(--raised);
+    color: var(--text);
+    border-color: var(--control-line);
+    border-radius: 6px;
+}
+.dashboard-main .pose-card progress,
+.dashboard-main .posing-prep-option input {
+    accent-color: var(--accent-fill);
+}
+.dashboard-main .dropdown-details {
+    border-block-start: 1px solid var(--line);
+    min-width: 0;
+}
+.dashboard-main .dropdown-summary {
+    min-height: 48px;
+    padding: 1rem 0;
+    color: var(--text);
+    font-weight: 600;
+}
+.dashboard-main .dropdown-summary:hover {
+    color: var(--accent);
+}
+.dashboard-main details[open] > summary {
+    margin-bottom: 0.5rem;
+}
+.dashboard-main details.panel {
+    padding-block: 0.25rem;
+}
+.dashboard-main .dropdown-content {
+    margin-bottom: 1.125rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Keep today's prescription, check-in and review visible together. */
+.overview-primary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 30%);
+    align-items: start;
+    gap: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+.overview-primary > .training-day {
+    margin: 0;
+}
+.overview-agenda {
+    min-width: 0;
+}
+.dashboard-main .overview-agenda .panel {
+    padding: 1.25rem 0 0.75rem;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+}
+.dashboard-main .overview-agenda :is(h2, .section-bar) {
+    margin-bottom: 0.625rem;
+    font-size: 1.1875rem;
+}
+.dashboard-main .overview-agenda .section-bar h2 {
+    margin: 0;
+}
+.overview-action {
+    padding: 0.5rem 0 1.375rem;
+}
+.overview-action .button {
+    margin-top: 1rem;
+}
+.overview-agenda .text-link {
+    margin-top: 0.25rem;
+}
+.overview-records,
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 1.5rem 0;
+    padding: 1.25rem 0;
+    border-block: 1px solid var(--line);
+}
+:is(.overview-records, .admin-stats) > div {
+    min-width: 0;
+    padding-inline: 1.5rem;
+}
+:is(.overview-records, .admin-stats) > div:first-child {
+    padding-left: 0;
+}
+:is(.overview-records, .admin-stats) > div + div {
+    border-left: 1px solid var(--line);
+}
+:is(.overview-records, .admin-stats) dt,
+.overview-records .record-context,
+.dashboard-main
+    :is(
+        .trend-stats p,
+        .progress-stats span,
+        .analytics-readings dt,
+        .analytics-readings small
+    ) {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.5;
+}
+:is(.overview-records, .admin-stats) dd:not(.record-context),
+.dashboard-main :is(.trend-stats, .progress-stats) strong {
+    margin: 0.375rem 0;
+    font-size: 1.875rem;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    line-height: 1.15;
+}
+.overview-records small,
+.dashboard-main :is(.trend-stats, .progress-stats) small {
+    font-size: 0.9375rem;
+    letter-spacing: normal;
+    color: var(--muted);
+}
+.dashboard-main :is(.training-day, .workout-record) {
+    container: training / inline-size;
+}
+.training-day > .section-bar {
+    padding-bottom: 1.125rem;
+    border-bottom: 1px solid var(--line);
+}
+.training-day > .section-bar > label {
+    width: 11rem;
+    max-width: 100%;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+}
+.dashboard-main .training-day > h3 {
+    font-size: 1.625rem;
+    margin-bottom: 0.25rem;
+}
+.split-description {
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+.split-track,
+.capacity-track {
+    display: flex;
+    gap: 5px;
+    margin: 1rem 0;
+}
+.split-track span,
+.capacity-track span {
+    flex: 1;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--line);
+}
+.split-track .rest {
+    background: transparent;
+    border: 1px solid var(--control-line);
+}
+.split-track .current,
+.capacity-track .occupied {
+    background: var(--accent);
+    border: none;
+}
+.capacity-track .reserved {
+    background: var(--accent-sand);
+}
+.split-selection {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+}
+.split-selection > label {
+    min-width: 0;
+}
+.dashboard-main .exercise-detail {
+    margin-top: 1rem;
+    padding: 1rem 0 0;
+    border-color: var(--line);
+}
+.dashboard-main .exercise-detail + .button {
+    margin-top: 1.25rem;
+}
+.dashboard-main .exercise-detail h4 {
+    margin-bottom: 0.5rem;
+}
+.dashboard-main .training-day .set-detail {
+    display: block;
+    padding: 0.5rem 0;
+}
+.dashboard-main .training-day .set-detail:last-child {
+    padding-bottom: 0;
+}
+.prescribed-set {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1.4fr 1fr 3rem;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+}
+.prescribed-set > span:first-child {
+    color: var(--muted);
+}
+.prescribed-set .set-done {
+    color: var(--success);
+}
+.dashboard-main .logged-set-grid {
+    grid-template-columns: 3rem 1fr 1.35fr 1fr 5rem 6rem;
+    gap: 0.75rem;
+}
+.dashboard-main .logged-set-grid label {
+    gap: 0.375rem;
+    font-size: 0.875rem;
+}
+.dashboard-main .logged-set-grid .button {
+    padding-inline: 0.625rem;
+}
+.dashboard-main .logged-set-grid input[type='number'] {
+    padding: 10px;
+}
+.dashboard-main .logged-set-grid .set-check {
+    gap: 0.5rem;
+}
+.dashboard-main .logged-set-grid > span {
+    padding-bottom: 0.75rem;
+    font-weight: 600;
+}
+@container training (max-width: 38rem) {
+    .dashboard-main .logged-set-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr) minmax(
+                0,
+                0.95fr
+            );
+    }
+    .dashboard-main .logged-set-grid > span {
+        grid-column: 1 / -1;
+        padding: 0;
+    }
+    .dashboard-main .logged-set-grid .button {
+        grid-column: 2 / -1;
+        justify-self: end;
+    }
+    .dashboard-main .logged-set-grid :is(.button, .set-check) {
+        margin: 0;
+    }
+    .dashboard-main .training-day .set-detail + .set-detail {
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+    }
+}
+@container training (max-width: 25rem) {
+    .training-day > .section-bar > label {
+        width: 100%;
+    }
+    .prescribed-set {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dashboard-main .logged-set-grid {
+        gap: 0.5rem;
+    }
+    .dashboard-main .logged-set-grid input[type='number'] {
+        padding-inline: 0.375rem;
+    }
+}
+@container training (max-width: 19rem) {
+    .dashboard-main .logged-set-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dashboard-main .logged-set-grid > .button {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+    }
+}
+
+/* The axes stay readable at phone size. Only the plotted lines scale. */
+.reading-chart {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding-right: 0.5rem;
+    margin: 2rem 0 1.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+.reading-scale,
+.reading-dates {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.reading-scale {
+    flex-direction: column;
+    margin-block: -0.625rem;
+    text-align: right;
+}
+.reading-dates {
+    grid-column: 2;
+}
+.reading-dates span:last-child {
+    text-align: right;
+}
+.reading-chart svg {
+    grid-area: 1 / 2;
+    overflow: visible;
+    width: 100%;
+    height: 11rem;
+    margin: 0;
+}
+.dashboard-main .performance-plot text {
+    fill: var(--muted);
+}
+.dashboard-main .performance-axis {
+    color: var(--muted);
+}
+.dashboard-main .trend-stats {
+    gap: 1rem 3rem;
+}
+.dashboard-main .trend-stats strong {
+    display: block;
+}
+.dashboard-main .analytics-readings dd {
+    margin-block: 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+.dashboard-main .table-scroll,
+.dashboard-main .trend-table-wrap {
+    border-radius: 6px;
+}
+.dashboard-main :is(.table-scroll, .trend-table-wrap) :is(td, th) {
+    padding: 0.875rem 1rem;
+    border-color: var(--line);
+}
+.dashboard-main :is(.table-scroll, .trend-table-wrap) th {
+    background: var(--raised);
+    font-weight: 600;
+}
+.dashboard-main :is(.table-scroll, .trend-table-wrap) tbody tr:hover {
+    background: var(--accent-soft);
+}
+.dashboard-main :is(.progress-switch, .day-switch) {
+    width: fit-content;
+    max-width: 100%;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 8px;
+    background: var(--raised);
+}
+.dashboard-main .day-switch {
+    margin-top: 1rem;
+}
+.dashboard-main :is(.progress-switch, .day-switch) button[aria-pressed] {
+    padding: 0.5rem 0.875rem;
+    min-height: 44px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    color: var(--muted);
+    background: transparent;
+}
+.dashboard-main :is(.progress-switch, .day-switch) button[aria-pressed='true'] {
+    color: var(--on-accent);
+    background: var(--accent-fill);
+}
+.dashboard-main
+    :is(.progress-switch, .day-switch)
+    button[aria-pressed='false']:hover {
+    color: var(--text);
+    border-color: var(--control-line);
+}
+.dashboard-main article.meal-prescription {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+}
+.dashboard-main .meal-prescription time {
+    color: var(--accent);
+    font-weight: 600;
+}
+.dashboard-main .meal-prescription :is(h3, p) {
+    grid-column: 2;
+    margin: 0;
+}
+.dashboard-main .meal-prescription + .form-help {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.dashboard-main .practice-grid {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+}
+.dashboard-main .practice-grid h3 {
+    margin-bottom: 0.5rem;
+}
+.dashboard-main .mesocycle-section {
+    margin-bottom: 2.25rem;
+}
+.dashboard-main .mesocycle-workout:last-child {
+    padding-bottom: 0;
+}
+.dashboard-main .mesocycle-workout strong {
+    font-size: 1.0625rem;
+}
+.dashboard-main .mesocycle-workout > span {
+    margin: 0.25rem 0 0.5rem;
+    color: var(--muted);
+}
+.dashboard-main .coach-discipline {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    background: transparent;
+}
+.dashboard-main .coach-discipline h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+}
+.client-capacity {
+    margin-bottom: 1.5rem;
+}
+.client-capacity .capacity-track {
+    margin: 0 0 0.5rem;
+}
+.dashboard-main .client-row .row-actions {
+    gap: 0.25rem 1.25rem;
+}
+
+/* The plot reveals the order of readings without interpolating missing data. */
+@keyframes trace-readings {
+    from {
+        clip-path: inset(-8px 100% -8px -8px);
+    }
+    to {
+        clip-path: inset(-8px);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .dashboard-main > section,
+    .workspace-content > section,
+    .workspace-title {
+        animation: section-slide 210ms var(--motion-ease);
+    }
+    .workspace-menu svg:last-child {
+        transition: transform 190ms var(--motion-ease);
+    }
+    .workspace-nav nav.is-open,
+    .admin-account-list,
+    .admin-confirm,
+    .admin-setup,
+    .invitation-link,
+    #end-coaching-confirmation {
+        animation: content-rise 190ms var(--motion-ease);
+    }
+    .workspace-nav nav button svg {
+        transition: transform 180ms var(--motion-ease);
+    }
+    .workspace-nav nav button:is(:hover, :focus-visible) svg {
+        transform: translateX(3px);
+    }
+    .dashboard-main .chart-trace {
+        animation: trace-readings 520ms var(--motion-ease);
+    }
+    .performance-plot circle[role='button'] + circle {
+        transition:
+            r 150ms var(--motion-ease),
+            stroke-width 150ms var(--motion-ease);
+    }
+    .dashboard-main :is(.split-track, .capacity-track) span,
+    .dashboard-main :is(.table-scroll, .trend-table-wrap) tbody tr,
+    .dashboard-main .logged-set-grid,
+    .admin-account {
+        transition: background-color 160ms ease-out;
+    }
+}
+.dashboard-main .logged-set-grid:focus-within,
+.admin-account:focus-within {
+    background-color: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+}
+
+/* Account administration */
+.admin-page {
+    max-width: 94rem;
+    padding: 2.5rem var(--gutter) 5rem;
+}
+.admin-heading p {
+    max-width: 65ch;
+}
+.admin-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 2.25rem;
+}
+.admin-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 32%);
+    gap: 2.5rem;
+    align-items: start;
+}
+.admin-layout > *,
+.admin-page label,
+.admin-account-name {
+    min-width: 0;
+}
+.admin-section-heading,
+.admin-account-top,
+.admin-pagination {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+}
+.admin-page .admin-section-heading h2 {
+    margin: 0;
+}
+.admin-count {
+    color: var(--muted);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+.admin-filters {
+    display: grid;
+    align-items: end;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.admin-search {
+    grid-column: 1 / -1;
+}
+.admin-filters .button {
+    min-height: 51px;
+}
+.admin-account-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.admin-account {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+}
+.admin-account-name h3 {
+    margin: 0 0 0.25rem;
+}
+.admin-account-name p,
+.admin-account-details,
+.admin-pagination,
+.admin-empty {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+.admin-account-top {
+    align-items: flex-start;
+}
+.admin-status {
+    flex-shrink: 0;
+}
+.admin-status::before {
+    content: '';
+    height: 0.375rem;
+    width: 0.375rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+.admin-account-details,
+.admin-account-actions,
+.admin-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.875rem;
+}
+.admin-account-details {
+    font-size: 0.875rem;
+}
+.admin-account-actions {
+    margin-top: 0.25rem;
+}
+.admin-confirm {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--control-line);
+    border-radius: 8px;
+}
+.admin-pagination,
+.admin-empty,
+.admin-access-note {
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+}
+.admin-sidebar {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+}
+.admin-card {
+    min-width: 0;
+    scroll-margin-top: 1.5rem;
+}
+.admin-card:not(.admin-onboarding) {
+    background: var(--surface);
+    padding: var(--sheet-padding);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.admin-create-form,
+.admin-setup {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+.admin-create-form .form-help {
+    margin-top: -0.5rem;
+}
+.admin-page .admin-setup {
+    margin: 0;
+    border-color: var(--accent);
+}
+.admin-setup h2 {
+    margin: 0;
+}
+.admin-setup .text-link {
+    justify-self: start;
+}
+.admin-onboarding ol {
+    padding-left: 1.25rem;
+    list-style: decimal;
+}
+.admin-onboarding li {
+    margin-top: 1rem;
+    padding-left: 0.375rem;
+}
+.admin-onboarding li::marker {
+    color: var(--muted);
+}
+.admin-onboarding strong {
+    font-weight: 600;
+}
+.admin-onboarding p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 1120px) {
+    .dashboard-layout {
+        grid-template-columns: 14.5rem minmax(0, 1fr);
+    }
+    .workspace-nav {
+        padding-inline: 0.625rem;
+    }
+    .workspace-nav nav button {
+        padding-inline: 0.625rem;
+        gap: 0.625rem;
+    }
+    .dashboard-main {
+        padding-inline: 1.5rem;
+    }
+    .dashboard-main,
+    .admin-page {
+        --sheet-padding: 1.25rem;
+    }
+    .admin-layout {
+        gap: 1.5rem;
+    }
+    .admin-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .admin-filters .button {
+        justify-self: start;
+    }
+}
+@media (max-width: 1050px) {
+    .overview-primary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+    .overview-action {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .overview-agenda .overview-action :is(h2, .button) {
+        margin: 0;
+    }
+    .overview-action .form-help {
+        flex-basis: 100%;
+    }
+}
+@media (max-width: 930px) {
+    .admin-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+    .admin-setup {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+    .dashboard-layout {
+        display: block;
+    }
+    .dashboard-layout .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .workspace-nav {
+        position: static;
+        max-height: min(70svh, 30rem);
+        padding: 0 1.5rem;
+    }
+    .workspace-nav .sidebar-bottom {
+        display: none;
+    }
+    .workspace-menu {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 52px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+    .workspace-menu span {
+        margin-right: auto;
+        color: var(--accent);
+        text-align: left;
+    }
+    .workspace-nav nav {
+        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.25rem;
+        padding-bottom: 0.75rem;
+    }
+    .workspace-nav nav.is-open {
+        display: grid;
+    }
+    .workspace-nav nav:has(> button:only-child) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 0.25rem;
+    }
+    .workspace-nav
+        nav
+        button:is(
+            [data-section='clients'],
+            [data-section='handover']:not(:only-child)
+        ) {
+        margin-top: 0;
+    }
+    .dashboard-main {
+        padding-top: 1.5rem;
+    }
+    .dashboard-main :is([id], :focus, .panel) {
+        scroll-margin-top: 4.5rem;
+    }
+}
+@media (max-width: 720px) {
+    .dashboard-main,
+    .admin-page {
+        padding: 1.5rem var(--gutter) 4rem;
+        --sheet-padding: 1.125rem;
+    }
+    .workspace-nav {
+        padding-inline: var(--gutter);
+    }
+    .workspace-nav nav button {
+        justify-content: flex-start;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        padding-inline: 0.5rem;
+    }
+    .workspace-nav nav button svg {
+        width: 18px;
+        height: 18px;
+    }
+    .workspace-heading,
+    .admin-heading {
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+    .workspace-heading h1,
+    .admin-heading h1 {
+        font-size: 2.75rem;
+    }
+    .workspace-heading .client-picker {
+        width: 100%;
+    }
+    .dashboard-main h2,
+    .admin-page h2 {
+        font-size: 1.25rem;
+    }
+    .dashboard-main :is(.panel, .workout-record, .checkin-record) {
+        margin-bottom: 1.125rem;
+    }
+    .dashboard-main .overview-primary > .training-day,
+    .dashboard-main .overview-agenda .panel {
+        margin-bottom: 0;
+    }
+    .overview-records {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+    }
+    .overview-records > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.25rem 1rem;
+        padding: 1rem 0;
+    }
+    .overview-records > div + div {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+    .overview-records dd:not(.record-context) {
+        grid-row: 1 / 3;
+        grid-column: 2;
+        font-size: 1.25rem;
+    }
+    .dashboard-main .section-bar {
+        margin-bottom: 1rem;
+    }
+    .dashboard-main .overview-agenda .section-bar {
+        margin-bottom: 0.5rem;
+    }
+    .dashboard-main .analytics-readings {
+        gap: 1rem;
+    }
+    .dashboard-main .progress-stats strong {
+        font-size: 1.375rem;
+    }
+    .reading-chart {
+        gap: 1rem 0.75rem;
+    }
+    .reading-chart svg {
+        height: 9rem;
+    }
+    .dashboard-main .progress-switch {
+        width: 100%;
+    }
+    .dashboard-main .progress-switch button[aria-pressed] {
+        flex: 1 0 auto;
+    }
+    .dashboard-main article.meal-prescription {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .dashboard-main .meal-prescription :is(h3, p) {
+        grid-column: 1;
+    }
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 1.5rem 0;
+        padding: 0;
+    }
+    .admin-stats > div {
+        padding: 1rem;
+    }
+    .admin-stats > div:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+    }
+    .admin-stats > div:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--line);
+    }
+    .admin-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    .workspace-menu {
+        gap: 0.5rem;
+        font-size: 0.875rem;
+    }
+    .workspace-nav nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .workspace-nav nav button {
+        padding-left: 0.75rem;
+    }
+    .workspace-nav nav button .client-count {
+        display: inline;
+    }
+    .dashboard-main .section-bar {
+        gap: 0.75rem;
+    }
+    .dashboard-main .analytics-filters,
+    .admin-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .dashboard-main .pagination {
+        gap: 0.5rem;
+    }
+    .dashboard-main .pagination button {
+        padding-inline: 0.625rem;
+    }
+    .dashboard-main .posing-count {
+        margin-inline: 0;
+    }
+    .dashboard-main .posing-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .dashboard-main .trend-stats {
+        gap: 1.25rem;
+    }
+    .reading-dates {
+        flex-wrap: wrap;
+    }
+    .dashboard-main .overview-records dd:not(.record-context) {
+        max-width: 9ch;
+        text-align: right;
+    }
+}

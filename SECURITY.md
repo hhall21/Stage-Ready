@@ -20,11 +20,11 @@ Maintainers should enable private vulnerability reporting before publication.
 - Generate demo data from migrations and seeders in a disposable local database.
   Run `php database/verify-demo.php /absolute/path/to/demo.sqlite` to verify that
   copy before using it in a demonstration. Never commit the generated database.
-- The current illustrations in `resources/artwork/` are original SVGs. Do not
-  restore third-party photographs without redistribution permission. Review old
-  commits for retired assets before publishing the history, and choose a repository
-  license covering the code you own. Dependency licenses
-  and the Composer package's license field do not grant rights to photographs.
+- Check the [artwork sources](pt-tracker/resources/artwork/README.md) and
+  review old commits for retired assets before publishing the history. Do not
+  use third-party photographs without redistribution permission. Choose a
+  repository license covering the code you own. Dependency licenses and the
+  Composer package's license field do not grant rights to photographs.
 - Enable GitHub secret scanning, push protection, dependency alerts and private
   vulnerability reporting where available. Required CI checks should pass before
   merging changes into the public branch.

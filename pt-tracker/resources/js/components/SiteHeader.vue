@@ -1,105 +1,172 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
+import BrandLockup from '@/components/BrandLockup.vue';
 import { theme, toggleTheme } from '@/lib/theme';
-withDefaults(defineProps<{ dashboard?: boolean; skipTarget?: string }>(), {
-    dashboard: false,
-    skipTarget: undefined,
-});
+
+defineProps<{ dashboard?: boolean; skipTarget?: string }>();
 const page = usePage();
+const account = computed(() => page.props.auth);
 const themeLabel = computed(() =>
     theme.value === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
 );
+const menuOpen = ref(false);
+const trigger = ref<HTMLButtonElement>();
+watch(menuOpen, (open, _, onCleanup) => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+        if (
+            event.target instanceof Node &&
+            !trigger.value?.closest('header')?.contains(event.target)
+        ) {
+            menuOpen.value = false;
+        }
+    }
+    document.addEventListener('pointerdown', dismiss);
+    onCleanup(() => document.removeEventListener('pointerdown', dismiss));
+});
+function closeMenu() {
+    if (!menuOpen.value) return;
+    menuOpen.value = false;
+    trigger.value?.focus();
+}
+function leaveHeader(event: FocusEvent) {
+    if (
+        event.relatedTarget instanceof Node &&
+        !(event.currentTarget as HTMLElement).contains(event.relatedTarget)
+    ) {
+        menuOpen.value = false;
+    }
+}
 </script>
 <template>
-    <header class="site-header" :class="{ 'signed-in': page.props.auth.user }">
-        <a v-if="skipTarget" class="skip-link" :href="skipTarget">
-            Skip to main content
-        </a>
-        <Link href="/" class="brand" aria-label="Stage-Ready home"
-            ><span class="brand-mark">SR</span
-            ><span
-                >STAGE-READY<span class="brand-sub"
-                    >COACHING WORKSPACE</span
-                ></span
-            ></Link
+    <header
+        class="site-header"
+        :class="{ 'workspace-header': dashboard }"
+        @keydown.esc="closeMenu"
+        @focusout="leaveHeader"
+    >
+        <a v-if="skipTarget" class="skip-link" :href="skipTarget"
+            >Skip to main content</a
         >
-        <nav aria-label="Main navigation">
-            <span v-if="page.props.auth.user" class="header-user">
-                <span class="sr-only">Signed in as </span>
-                {{ page.props.auth.user.name }}
-            </span>
-            <template v-if="!dashboard"
-                ><a href="/#features">Features</a
-                ><a href="/#how-it-works">How it works</a
-                ><Link v-if="!page.props.auth.user" href="/register"
-                    >Join as a coach</Link
-                ><Link
-                    class="button button-small"
-                    :href="page.props.auth.navigation.href"
-                    >{{ page.props.auth.navigation.label }}</Link
-                ></template
+        <Link
+            href="/"
+            class="brand"
+            aria-label="Stage-Ready home"
+            @click="menuOpen = false"
+            ><BrandLockup
+        /></Link>
+        <div class="tools">
+            <button
+                class="theme-toggle"
+                type="button"
+                :aria-label="themeLabel"
+                :title="themeLabel"
+                @click="toggleTheme"
             >
-            <template v-else>
-                <Link v-if="page.props.auth.user?.is_admin" href="/admin"
-                    >Admin portal</Link
-                >
-                <slot />
-            </template>
-        </nav>
-        <button
-            type="button"
-            class="button button-small theme-toggle"
-            :aria-label="themeLabel"
-            :title="themeLabel"
-            @click="toggleTheme"
-        >
-            <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <template v-if="theme === 'dark'">
-                    <circle cx="12" cy="12" r="4" />
+                <svg :key="theme" viewBox="0 0 24 24" aria-hidden="true">
+                    <template v-if="theme === 'dark'">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+                        />
+                    </template>
                     <path
-                        d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+                        v-else
+                        d="M20.5 13.5A8.5 8.5 0 0 1 10.5 3.5a8.5 8.5 0 1 0 10 10Z"
                     />
+                </svg>
+            </button>
+            <button
+                ref="trigger"
+                class="menu-trigger"
+                type="button"
+                aria-controls="site-navigation"
+                :aria-expanded="menuOpen"
+                :aria-label="menuOpen ? 'Close navigation' : 'Open navigation'"
+                @click="menuOpen = !menuOpen"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        :d="
+                            menuOpen
+                                ? 'M5 5l14 14M5 19L19 5'
+                                : 'M2 8h20M2 16h20'
+                        "
+                    />
+                </svg>
+            </button>
+        </div>
+        <nav
+            id="site-navigation"
+            aria-label="Main navigation"
+            :class="{ 'is-open': menuOpen }"
+            @click="menuOpen = false"
+        >
+            <div v-if="!dashboard" class="sections">
+                <a href="/#features">Features</a>
+                <a href="/#how-it-works">How it works</a>
+                <a href="/#pricing">Pricing</a>
+                <a href="/#faq">FAQ</a>
+            </div>
+            <div class="account-nav">
+                <template v-if="dashboard">
+                    <span v-if="account.user" class="header-user">
+                        <span class="sr-only">Signed in as </span
+                        >{{ account.user.name }}
+                    </span>
+                    <Link
+                        v-if="
+                            account.user?.is_admin && page.component !== 'Admin'
+                        "
+                        href="/admin"
+                        >Admin portal</Link
+                    >
+                    <slot />
                 </template>
-                <path
-                    v-else
-                    d="M20.5 13.5A8.5 8.5 0 0 1 10.5 3.5a8.5 8.5 0 1 0 10 10Z"
-                />
-            </svg>
-            <span class="theme-toggle-label">{{
-                theme === 'light' ? 'Dark mode' : 'Light mode'
-            }}</span>
-        </button>
+                <template v-else>
+                    <Link
+                        v-if="!account.user"
+                        :href="account.navigation.href"
+                        class="sign-in"
+                        >Sign in</Link
+                    >
+                    <Link
+                        class="join"
+                        :href="
+                            account.user ? account.navigation.href : '/register'
+                        "
+                    >
+                        {{
+                            account.user
+                                ? account.navigation.label
+                                : 'Get started'
+                        }}
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 19 19 5M5 5h14v14" />
+                        </svg>
+                    </Link>
+                </template>
+            </div>
+        </nav>
     </header>
 </template>
-
 <style scoped>
 .site-header {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    min-height: var(--header-height);
+    padding-inline: var(--gutter);
+    background: var(--ink);
+    border-bottom: 1px solid var(--line);
+    gap: 18px;
+    font-size: 14px;
+    font-weight: 500;
 }
-.site-header nav {
-    justify-content: flex-end;
-    min-width: 0;
-}
-.theme-toggle {
-    justify-self: end;
-    gap: 8px;
-    min-width: 44px;
-    padding: 10px 12px;
-}
-.theme-toggle svg {
-    flex-shrink: 0;
+.workspace-header {
+    padding-inline: clamp(20px, 3vw, 56px);
 }
 .skip-link {
     position: absolute;
@@ -107,65 +174,178 @@ const themeLabel = computed(() =>
     left: 16px;
     z-index: 100;
     padding: 12px 16px;
-    background: var(--ink);
-    border: 1px solid #fff;
+    color: var(--on-accent);
+    background: var(--accent-fill);
     transform: translateY(-200%);
 }
 .skip-link:focus {
-    transform: translateY(0);
+    transform: none;
+}
+.brand,
+.tools,
+.sections,
+.account-nav,
+nav {
+    display: flex;
+    align-items: center;
+}
+.brand {
+    min-height: 44px;
+}
+nav {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+}
+.sections {
+    margin-inline: auto;
+    gap: clamp(22px, 2.5vw, 46px);
+}
+.account-nav {
+    gap: clamp(16px, 1.9vw, 32px);
+}
+.account-nav :deep(.text-link) {
+    font-weight: 500;
+    font-size: inherit;
+    color: inherit;
+}
+nav :deep(a),
+nav :deep(button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+nav :deep(a:hover),
+nav :deep(button:hover) {
+    color: var(--accent);
 }
 .header-user {
-    max-width: 28ch;
-    overflow-wrap: anywhere;
-    text-align: right;
-    font-weight: 500;
-    line-height: 1.5;
+    max-width: min(30vw, 30ch);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
 }
-.signed-in nav {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    min-width: 0;
+.tools {
+    order: 2;
 }
-@media (max-width: 1000px) {
-    .theme-toggle-label {
-        display: none;
+.join {
+    padding: 0 17px;
+    gap: 18px;
+    border: 1px solid var(--control-line);
+    border-radius: 7px;
+    font-weight: 600;
+}
+.join:hover {
+    border-color: var(--accent);
+}
+.site-header svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+.join svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 250ms var(--motion-ease);
+}
+.join:hover svg {
+    transform: translate(2px, -2px);
+}
+.tools button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+.tools button:hover {
+    background: var(--raised);
+    color: var(--accent);
+}
+.tools .menu-trigger {
+    display: none;
+}
+.theme-toggle svg {
+    animation: turn-light 440ms var(--motion-ease);
+}
+@keyframes turn-light {
+    from {
+        transform: rotate(-55deg) scale(0.7);
     }
 }
-@media (max-width: 720px) {
-    .site-header {
-        grid-template-columns: minmax(0, 1fr) auto;
-        flex-wrap: wrap;
-        gap: 16px;
+@media (min-width: 941px) {
+    .sections a {
+        position: relative;
     }
-    .theme-toggle {
-        grid-column: 2;
-        grid-row: 1;
+    .sections a::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 4px;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left;
+        transform: scaleX(0);
+        transition: transform 0.26s var(--motion-ease);
     }
-    .site-header nav {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        flex: 1 1 100%;
-        flex-wrap: wrap;
-        gap: 8px 24px;
-        justify-content: flex-start;
+    .sections a:is(:hover, :focus-visible)::after {
+        transform: scaleX(1);
     }
-    .site-header nav > a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-    }
-    .site-header nav > .button {
+}
+
+@media (max-width: 940px) {
+    .tools {
         margin-left: auto;
     }
-    .signed-in {
-        flex-wrap: wrap;
-        row-gap: 16px;
+    .tools .menu-trigger {
+        display: grid;
     }
-    .signed-in nav {
-        flex: 1 1 100%;
+    nav {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: calc(100dvh - var(--header-height));
+        overflow-y: auto;
+        background: var(--surface);
+        padding: 12px var(--gutter) 24px;
+        border-block: 1px solid var(--line);
+        box-shadow: 0 20px 32px rgb(0 0 0 / 15%);
+        font-size: 17px;
+    }
+    nav.is-open {
+        display: block;
+        animation: open-nav 260ms var(--motion-ease);
+    }
+    @keyframes open-nav {
+        from {
+            opacity: 0.5;
+            transform: translateY(-8px);
+            clip-path: inset(0 0 35%);
+        }
+    }
+    .sections,
+    .account-nav {
+        display: grid;
+        gap: 4px;
+    }
+    .sections a {
+        min-height: 52px;
+        border-bottom: 1px solid var(--line);
+    }
+    .account-nav {
+        margin-top: 8px;
     }
     .header-user {
-        max-width: min(28ch, 100%);
+        max-width: 100%;
+    }
+    .join {
+        justify-content: space-between;
+        padding-block: 12px;
+        margin-top: 8px;
     }
 }
 </style>

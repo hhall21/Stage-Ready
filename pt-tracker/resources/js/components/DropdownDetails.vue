@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue';
 import DropdownArrow from '@/components/DropdownArrow.vue';
 import { unveilContent } from '@/lib/motion';
 
-defineProps<{ contentClass?: string; glint?: boolean }>();
+defineProps<{ contentClass?: string }>();
 const details = ref<HTMLDetailsElement | null>(null);
 const content = ref<HTMLElement | null>(null);
 const expanded = ref(false);
@@ -25,7 +25,7 @@ function toggle() {
 <template>
     <details ref="details" class="dropdown-details" @toggle="toggle">
         <summary class="dropdown-summary">
-            <DropdownArrow :expanded="expanded" :glint="glint" />
+            <DropdownArrow :expanded="expanded" />
             <span class="dropdown-label"><slot name="summary" /></span>
         </summary>
         <div ref="content" class="dropdown-reveal">

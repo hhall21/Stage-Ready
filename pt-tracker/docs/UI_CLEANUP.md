@@ -1,5 +1,8 @@
 # Stage-Ready interface cleanup
 
+> This review covers an earlier design. Its navigation descriptions and test
+> results predate the current [homepage and workspace](../README.md).
+
 This pass applies the layout, copywriting, navigation, dashboard and accessibility
 guidance in [anti-ai-slop](https://github.com/muris11/anti-ai-slop) to the existing
 homepage, sign-in page and dashboard shell. It does not install an agent plugin.

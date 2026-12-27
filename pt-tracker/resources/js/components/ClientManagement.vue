@@ -6,6 +6,7 @@ const props = defineProps<{
     clients: TrackerUser[];
     refreshClients: () => Promise<void>;
 }>();
+const emit = defineEmits<{ openClient: [id: number] }>();
 type Invitation = {
     id: number;
     name: string;
@@ -214,7 +215,10 @@ onMounted(() => {
         <form class="panel" @submit.prevent="sendInvitation">
             <div class="section-bar">
                 <h2>Invite a client</h2>
-                <span class="eyebrow">READY WHEN THEY JOIN</span>
+                <span v-if="capacity" class="status-pill">
+                    {{ capacity.remaining }} of {{ capacity.limit }} places
+                    available
+                </span>
             </div>
             <p class="form-help">
                 Send an invitation to set up their login. Coaching access starts
@@ -261,11 +265,27 @@ onMounted(() => {
                 }}
             </button>
         </div>
-        <p v-if="capacity" class="form-help">
-            {{ capacity.active_clients }} / {{ capacity.limit }} coaching places
-            in use. {{ capacity.pending_invitations }} pending invitations
-            reserve places. {{ capacity.remaining }} places available.
-        </p>
+        <div v-if="capacity" class="client-capacity">
+            <div class="capacity-track" aria-hidden="true">
+                <span
+                    v-for="slot in capacity.limit"
+                    :key="slot"
+                    :class="{
+                        occupied: slot <= capacity.active_clients,
+                        reserved:
+                            slot > capacity.active_clients &&
+                            slot <=
+                                capacity.active_clients +
+                                    capacity.pending_invitations,
+                    }"
+                ></span>
+            </div>
+            <p class="form-help">
+                {{ capacity.active_clients }} active ·
+                {{ capacity.pending_invitations }} reserved by invitations ·
+                {{ capacity.remaining }} available
+            </p>
+        </div>
         <p class="client-refresh-status" role="status" aria-live="polite">
             {{
                 refreshingClients
@@ -411,16 +431,27 @@ onMounted(() => {
                 <h3>{{ client.name }}</h3>
                 <p>{{ client.email }}</p>
             </div>
-            <button
-                type="button"
-                class="text-link"
-                :disabled="busy || refreshingClients"
-                :aria-expanded="ending?.id === client.id"
-                aria-controls="end-coaching-confirmation"
-                @click="startEnding(client)"
-            >
-                End coaching
-            </button>
+            <div class="row-actions">
+                <button
+                    type="button"
+                    class="text-link"
+                    :aria-label="'Open overview for ' + client.name"
+                    :disabled="busy || refreshingClients"
+                    @click="emit('openClient', client.id)"
+                >
+                    Open overview
+                </button>
+                <button
+                    type="button"
+                    class="text-link action-danger"
+                    :disabled="busy || refreshingClients"
+                    :aria-expanded="ending?.id === client.id"
+                    aria-controls="end-coaching-confirmation"
+                    @click="startEnding(client)"
+                >
+                    End coaching
+                </button>
+            </div>
         </article>
         <div class="section-bar onboarding-fields">
             <h2>Invitations</h2>

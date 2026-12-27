@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76">
     <title>Stage-Ready</title>
-    <rect width="64" height="64" rx="8" fill="#050505"/>
-    <path d="M27 20H14v12h13v12H14M36 44V20h13v12H36m7 0 8 12" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <rect width="76" height="76" rx="12" fill="#080a0d"/>
+    <g transform="translate(6 20)">
+        <path fill="#f8f9fb" d="M11 2h24l-3 7H15l-1.6 4H30L22 34H0l2.9-7H17l2.4-6H2.8L11 2Z" />
+        <path fill="#77baff" fill-rule="evenodd" d="M38 2H65l-8 19h-7l6 13H45l-5-13h-1l-5 13h-9L38 2Zm6 7-2 5h9l2-5h-9Z" />
+    </g>
 </svg>

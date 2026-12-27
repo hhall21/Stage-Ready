@@ -162,13 +162,6 @@ onMounted(load);
             <div v-if="compact && visibleSchedules.length" class="panel">
                 <div class="section-bar">
                     <h2>Coach check-in reviews</h2>
-                    <button class="text-link" @click="emit('open')">
-                        {{
-                            coachId
-                                ? 'Review client check-in'
-                                : 'Read coach feedback'
-                        }}
-                    </button>
                 </div>
                 <p
                     v-for="schedule in visibleSchedules"
@@ -184,6 +177,13 @@ onMounted(load);
                     · {{ schedule.is_due ? 'Due since' : 'Next due' }}
                     {{ displayDate(schedule.due_on) }}
                 </p>
+                <button class="text-link" @click="emit('open')">
+                    {{
+                        coachId
+                            ? 'Review client check-in'
+                            : 'Read coach feedback'
+                    }}
+                </button>
             </div>
             <template v-else-if="!compact">
                 <p v-if="success" class="notice" role="status">{{ success }}</p>

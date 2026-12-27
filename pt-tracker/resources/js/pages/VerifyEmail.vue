@@ -66,17 +66,18 @@ async function logout() {
 <template>
     <AuthShell
         :title="verified ? 'Email verified' : 'Verify your email'"
-        :heading="verified ? 'EMAIL VERIFIED.' : 'VERIFY YOUR EMAIL.'"
+        :heading="verified ? 'Email verified' : 'Verify your email'"
     >
         <div class="verify-actions">
             <p v-if="verified">
-                Your email is verified. Continue to your
+                Continue to billing for your
                 {{ coachPlan?.price_label }} monthly
                 {{ coachPlan?.label.toLowerCase() }} coach membership.
             </p>
             <p v-else>
-                Open the verification link sent to your email, then continue to
-                your {{ coachPlan?.price_label }} monthly
+                Open the link sent to
+                <strong>{{ page.props.auth.user?.email }}</strong
+                >. Then continue to your {{ coachPlan?.price_label }} monthly
                 {{ coachPlan?.label.toLowerCase() }} coach membership.
             </p>
             <p v-if="error" class="notice" role="alert">{{ error }}</p>
@@ -89,7 +90,7 @@ async function logout() {
             >
                 Resend verification email
             </button>
-            <Link v-if="verified" class="text-link" href="/payment"
+            <Link v-if="verified" class="button" href="/payment"
                 >Continue to billing</Link
             >
             <button class="text-link" :disabled="busy" @click="logout">
@@ -98,10 +99,3 @@ async function logout() {
         </div>
     </AuthShell>
 </template>
-<style scoped>
-.verify-actions {
-    display: grid;
-    gap: 24px;
-    line-height: 1.8;
-}
-</style>

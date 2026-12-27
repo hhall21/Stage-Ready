@@ -124,7 +124,7 @@ defineExpose({ reload: load });
 </script>
 
 <template>
-    <section class="panel" aria-label="Scheduled training day">
+    <section class="panel training-day" aria-label="Scheduled training day">
         <div class="section-bar">
             <h2>
                 {{
@@ -159,7 +159,8 @@ defineExpose({ reload: load });
         </p>
         <template v-else-if="state">
             <template v-if="state.split">
-                <p class="eyebrow">
+                <h3>{{ state.day_name }}</h3>
+                <p class="split-description">
                     {{ state.split.name }} ·
                     {{
                         state.is_extra_rest
@@ -167,7 +168,19 @@ defineExpose({ reload: load });
                             : `Day ${state.day_number} of ${state.split.days.length}`
                     }}
                 </p>
-                <h3>{{ state.day_name }}</h3>
+                <div class="split-track" aria-hidden="true">
+                    <span
+                        v-for="(day, index) in state.split.days"
+                        :key="index"
+                        :class="{
+                            rest: day.is_rest_day,
+                            current:
+                                !state.is_extra_rest &&
+                                index + 1 === state.day_number,
+                        }"
+                        :title="`Day ${index + 1} · ${day.is_rest_day ? 'Rest' : day.name}`"
+                    ></span>
+                </div>
                 <p v-if="state.day_notes" class="record-notes">
                     {{ state.day_notes }}
                 </p>
@@ -204,25 +217,25 @@ defineExpose({ reload: load });
                             </option>
                         </DropdownSelect></label
                     >
-                    <p class="form-help">
-                        Choose a different training or rest day when agreed with
-                        your coach. Tomorrow continues from the day you choose.
-                        Extra rest keeps the same split day for tomorrow.
-                    </p>
+
                     <p v-if="state.history_locked" class="form-help">
                         This workout has logged performance and keeps its
                         original split day.
                     </p>
                     <p v-if="!state.history_locked" class="form-help">
-                        Your choice saves automatically. Choose before entering
-                        performance.
+                        Your choice saves automatically. Choose before logging
+                        any sets. Agree changes with your coach. Tomorrow
+                        follows the selected day. Extra rest pauses the split.
                     </p>
                 </div>
                 <p v-if="changingDay" class="loading-message" role="status">
                     Updating training day…
                 </p>
                 <template v-else-if="state.workout">
-                    <p class="status-pill">
+                    <p
+                        class="status-pill"
+                        :class="{ complete: state.workout.completed }"
+                    >
                         {{
                             state.workout.completed
                                 ? 'Workout completed'
@@ -290,12 +303,15 @@ defineExpose({ reload: load });
                                     Save set
                                 </button>
                             </form>
-                            <p v-else class="form-help">
-                                Set {{ index + 1 }} · {{ set.reps ?? '—' }} reps
-                                · {{ set.weight ?? '—' }} kg ·
-                                {{ set.rir ?? '—' }} RIR
-                                {{ set.completed ? '✓' : '' }}
-                            </p>
+                            <div v-else class="prescribed-set">
+                                <span>Set {{ index + 1 }}</span>
+                                <span>{{ set.reps ?? '—' }} reps</span>
+                                <span>{{ set.weight ?? '—' }} kg</span>
+                                <span>{{ set.rir ?? '—' }} RIR</span>
+                                <span v-if="set.completed" class="set-done"
+                                    >Done</span
+                                >
+                            </div>
                         </div>
                     </div>
                     <button
@@ -335,30 +351,3 @@ defineExpose({ reload: load });
         </template>
     </section>
 </template>
-
-<style scoped>
-.split-selection {
-    display: grid;
-    gap: 16px;
-    justify-items: start;
-    margin: 32px 0;
-    padding: 28px 0;
-    border-top: 1px solid #333;
-    border-bottom: 1px solid #333;
-}
-.split-selection > label {
-    width: 100%;
-}
-.split-selection > .form-help {
-    margin: 0;
-}
-.section-bar > label {
-    width: 220px;
-    max-width: 100%;
-}
-@media (max-width: 720px) {
-    .section-bar > label {
-        width: 100%;
-    }
-}
-</style>

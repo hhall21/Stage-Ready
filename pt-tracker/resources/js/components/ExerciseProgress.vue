@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DropdownSelect from '@/components/DropdownSelect.vue';
 import DropdownDetails from '@/components/DropdownDetails.vue';
+import ChartCursor from '@/components/ChartCursor.vue';
 import { computed, ref, watch } from 'vue';
 import { api, displayDate, message } from '@/lib/tracker-api';
 import type { Exercise } from '@/lib/tracker-api';
@@ -60,6 +61,18 @@ const coordinates = computed(() => {
 const line = computed(() =>
     coordinates.value.map((point) => point.x + ',' + point.y).join(' '),
 );
+const readings = computed(() => {
+    const unit = {
+        max_weight_kg: 'kg',
+        max_reps: 'reps',
+        working_sets: 'working sets',
+    }[metric.value];
+    return coordinates.value.map((point) => ({
+        date: point.date,
+        value: point[metric.value] + ' ' + unit,
+        y: (point.y - 40) / 130,
+    }));
+});
 async function load(reset = false) {
     const current = ++version;
     if (reset) {
@@ -176,71 +189,69 @@ watch(
                 </button>
             </div>
             <p class="form-help">{{ label }}</p>
-            <svg
-                v-if="chartPoints.length"
-                class="exercise-chart"
-                viewBox="0 0 700 210"
-                role="img"
-                :aria-label="
-                    label +
-                    ' across ' +
-                    chartPoints.length +
-                    ' logged sessions. The table below contains each reading.'
-                "
-            >
-                <line x1="45" y1="175" x2="655" y2="175" stroke="#555" />
-                <line x1="45" y1="40" x2="655" y2="40" stroke="#333" />
-                <text
-                    x="35"
-                    y="44"
-                    fill="white"
-                    font-size="10"
-                    text-anchor="end"
+            <div v-if="chartPoints.length" class="reading-chart">
+                <div class="reading-scale">
+                    <span>{{ scale.high }}</span>
+                    <span>{{ scale.low }}</span>
+                </div>
+                <svg
+                    class="exercise-chart"
+                    viewBox="45 40 610 130"
+                    preserveAspectRatio="none"
+                    role="img"
+                    :aria-label="
+                        label +
+                        ' across ' +
+                        chartPoints.length +
+                        ' logged sessions. The table below contains each reading.'
+                    "
                 >
-                    {{ scale.high }}
-                </text>
-                <text
-                    x="35"
-                    y="174"
-                    fill="white"
-                    font-size="10"
-                    text-anchor="end"
-                >
-                    {{ scale.low }}
-                </text>
-                <polyline
-                    :points="line"
-                    fill="none"
-                    stroke="white"
-                    stroke-width="2"
-                />
-                <g v-for="point in coordinates" :key="point.workout_id">
-                    <circle :cx="point.x" :cy="point.y" r="4" fill="white">
-                        <title>
-                            {{ displayDate(point.date) }}: {{ point[metric] }}
-                            {{
-                                metric === 'max_weight_kg'
-                                    ? 'kg'
-                                    : metric === 'max_reps'
-                                      ? 'reps'
-                                      : 'working sets'
-                            }}
-                        </title>
-                    </circle>
-                </g>
-                <text x="45" y="202" fill="white" font-size="11">
-                    {{ displayDate(chartPoints[0].date) }}
-                </text>
-                <text
-                    x="655"
-                    y="202"
-                    fill="white"
-                    font-size="11"
-                    text-anchor="end"
-                >
-                    {{ displayDate(chartPoints[chartPoints.length - 1].date) }}
-                </text>
-            </svg>
+                    <path
+                        d="M45 40H655M45 105H655M45 170H655"
+                        fill="none"
+                        stroke="var(--line)"
+                        vector-effect="non-scaling-stroke"
+                    />
+                    <polyline
+                        :key="metric"
+                        class="chart-trace"
+                        :points="line"
+                        fill="none"
+                        stroke="var(--accent)"
+                        stroke-linejoin="round"
+                        vector-effect="non-scaling-stroke"
+                        stroke-width="2"
+                    />
+                    <g v-for="point in coordinates" :key="point.workout_id">
+                        <path
+                            :d="`M ${point.x} ${point.y} h0`"
+                            stroke="var(--accent)"
+                            stroke-width="8"
+                            stroke-linecap="round"
+                            vector-effect="non-scaling-stroke"
+                        >
+                            <title>
+                                {{ displayDate(point.date) }}:
+                                {{ point[metric] }}
+                                {{
+                                    metric === 'max_weight_kg'
+                                        ? 'kg'
+                                        : metric === 'max_reps'
+                                          ? 'reps'
+                                          : 'working sets'
+                                }}
+                            </title>
+                        </path>
+                    </g>
+                </svg>
+                <div class="reading-dates">
+                    <span>{{ displayDate(chartPoints[0].date) }}</span>
+                    <span>{{
+                        displayDate(chartPoints[chartPoints.length - 1].date)
+                    }}</span>
+                </div>
+                <ChartCursor :label="'Inspect ' + label" :readings="readings" />
+            </div>
             <p v-else class="form-help">
                 No recorded weights for these sessions. Choose reps or working
                 sets to see progress.

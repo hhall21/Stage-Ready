@@ -1,0 +1,878 @@
+/* Accounts, onboarding and membership */
+.account-page {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.account-wrap {
+    width: min(calc(100% - 2 * var(--gutter)), 72rem);
+    margin-inline: auto;
+    padding-block: 2rem 5rem;
+}
+.account-page h1:not(.legal-content *) {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 4.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    word-spacing: -0.2em;
+    line-height: 0.9;
+    text-wrap: balance;
+}
+.account-page h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+.account-page h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    font-weight: 600;
+}
+.account-page :where(p, ul, ol, dl, dd, fieldset) {
+    margin: 0;
+}
+.account-page .form-help,
+.account-page .policy-links,
+.account-page .policy-links a {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.account-page .policy-links {
+    gap: 0 1.25rem;
+    margin-top: 0.625rem;
+}
+.account-page .policy-links a:hover {
+    color: var(--accent);
+}
+.account-page .text-link {
+    color: var(--text);
+    font-weight: 600;
+    text-underline-offset: 0.22em;
+}
+.account-page .text-link:hover {
+    color: var(--accent);
+}
+.account-page p .text-link {
+    display: inline;
+    min-height: auto;
+    text-decoration: underline;
+    text-decoration-color: var(--control-line);
+}
+.account-page .button {
+    gap: 1rem;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.3;
+    min-height: 3.375rem;
+}
+.account-page .button:has(svg) {
+    justify-content: space-between;
+}
+.account-page .button svg,
+.account-back svg,
+.password-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.account-back {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+}
+.account-fields,
+.verify-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+.account-fields label,
+.register-plans legend {
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.account-fields input {
+    min-height: 3.125rem;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: normal;
+}
+.account-fields .form-help {
+    margin-top: -0.625rem;
+}
+.account-fields .notice,
+.auth-content .notice,
+.billing-summary .notice {
+    margin: 0;
+}
+.auth-layout {
+    min-height: calc(100svh - var(--header-height));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    padding-left: var(--gutter);
+}
+.auth-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    justify-self: center;
+    width: min(100% - 3.5rem, 27rem);
+    margin-right: 3.5rem;
+    padding-block: 4rem;
+}
+.auth-intro,
+.verify-actions > p:first-child,
+.signed-in-description,
+.register-intro > p,
+.payment-heading > p,
+.cancellation-heading > p {
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+.auth-intro,
+.invited-email {
+    margin-top: -0.625rem;
+}
+.verify-actions strong,
+.invited-email,
+.billing-identity strong {
+    color: var(--text);
+    font-weight: 600;
+}
+.verify-actions .text-link {
+    min-height: 2.75rem;
+    justify-self: center;
+}
+.auth-image {
+    position: relative;
+    align-self: stretch;
+    overflow: hidden;
+}
+.auth-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 49% top;
+    mask-image: linear-gradient(to right, transparent, black 24%);
+}
+[data-theme='light'] .auth-image img {
+    mask-image: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .auth-image img {
+        animation: backstage-entrance 900ms var(--motion-ease);
+        transform-origin: 40% 30%;
+    }
+    @keyframes backstage-entrance {
+        from {
+            opacity: 0.25;
+            transform: scale(1.045);
+        }
+    }
+}
+.password-group {
+    display: grid;
+    gap: 0.5rem;
+}
+.password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    flex-wrap: wrap;
+}
+.password-label .text-link {
+    font-size: 0.875rem;
+    margin-block: -0.7rem;
+    color: var(--accent);
+}
+.password-input {
+    position: relative;
+}
+.password-input input {
+    padding-right: 3rem;
+}
+.password-toggle {
+    position: absolute;
+    inset: 0.1875rem 0.1875rem 0.1875rem auto;
+    width: 2.75rem;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    border: none;
+    border-radius: 0.35rem;
+    background: transparent;
+}
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+.auth-footer {
+    display: grid;
+    gap: 0.375rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    font-size: 0.9375rem;
+}
+
+/* The plan and account fields share one native form. */
+.register-page {
+    padding-top: 4rem;
+}
+.register-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    grid-template-rows: auto 1fr;
+    gap: 2.25rem 8%;
+    align-items: start;
+}
+.register-intro > p,
+.signed-in-description {
+    margin-top: 1.25rem;
+}
+.register-plans {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    margin-top: 2.25rem;
+}
+.register-options {
+    --plan-gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--plan-gap);
+    margin-block: 0.75rem;
+}
+.register-option {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--control-line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    cursor: pointer;
+    transition:
+        background-color 180ms,
+        border-color 180ms;
+}
+.register-option:hover {
+    border-color: var(--accent);
+}
+.register-option:has(:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+.register-option:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.register-option input[type='radio'] {
+    grid-row: 1;
+    grid-column: 2;
+    width: 1.125rem;
+    height: 1.125rem;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--accent-fill);
+    outline: none;
+}
+.register-option > span:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+    font-weight: 600;
+    font-size: 1rem;
+}
+.register-price {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+.register-price strong {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+.register-terms {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+.register-terms h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.0625rem;
+}
+.registration-fields {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-left: 12%;
+    border-left: 1px solid var(--line);
+}
+.register-next {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.register-next strong {
+    display: inline-block;
+    color: var(--text);
+}
+.signed-in-card {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 31rem;
+    margin: 2rem auto 0;
+}
+.signed-in-account {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--line);
+}
+.signed-in-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 50%;
+}
+.signed-in-name {
+    font-weight: 600;
+}
+.signed-in-email {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+.signed-in-actions {
+    display: grid;
+    gap: 0.75rem;
+}
+
+/* Keep actions and dates together while reading the plan or cancellation terms. */
+.payment-heading,
+.cancellation-heading {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.75rem 2.5rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2.5rem;
+}
+.billing-identity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+}
+.billing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(20rem, 1fr);
+    align-items: start;
+    gap: 8%;
+}
+.billing-summary {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.125rem;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.625rem;
+}
+@media (min-height: 52rem) and (min-width: 851px) {
+    .billing-summary,
+    .legal-header {
+        position: sticky;
+        top: calc(var(--header-height) + 2rem);
+    }
+}
+.payment-line-items,
+.cancellation-dates {
+    padding-block: 1rem;
+    border-block: 1px solid var(--line);
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    font-size: 0.9375rem;
+}
+.payment-line-items > div,
+.cancellation-dates > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1rem;
+    justify-content: space-between;
+}
+.billing-summary dt {
+    color: var(--muted);
+}
+.billing-summary dd {
+    font-weight: 600;
+}
+.billing-price,
+.cancellation-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+.billing-price span,
+.cancellation-price span {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+.billing-price strong,
+.cancellation-price {
+    font-size: 2.75rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+.cancellation-price span {
+    letter-spacing: normal;
+}
+.billing-summary .text-link {
+    width: fit-content;
+    justify-self: center;
+}
+.payment-summary .text-link + .text-link {
+    margin-top: -1rem;
+}
+.payment-provider,
+.payment-history {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+.payment-provider svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.payment-history {
+    flex-direction: column;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+.payment-overview,
+.cancellation-details {
+    grid-row: 1;
+    grid-column: 1;
+}
+.payment-features,
+.cancellation-timeline {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.625rem;
+}
+.payment-features li,
+.cancellation-timeline li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.375rem 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+.payment-features p,
+.cancellation-timeline p,
+.payment-questions .dropdown-content,
+.cancellation-empty p,
+.cancellation-loading {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+.payment-features p {
+    margin-top: 0.25rem;
+}
+.payment-feature-check {
+    color: var(--accent);
+}
+.payment-questions {
+    margin-top: 2.5rem;
+}
+.payment-questions h2 {
+    margin-bottom: 1rem;
+}
+.payment-questions .dropdown-summary {
+    gap: 0.875rem;
+    padding-block: 1.125rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+.cancellation-timeline {
+    counter-reset: step;
+}
+.cancellation-timeline li {
+    counter-increment: step;
+}
+.cancellation-timeline li::before {
+    content: counter(step, decimal-leading-zero);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+.cancellation-timeline :is(h3, p) {
+    grid-column: 2;
+}
+.cancellation-explanation {
+    font-size: 0.9375rem;
+}
+.cancellation-summary .cancellation-confirm {
+    color: var(--danger);
+    background: transparent;
+    border-color: var(--danger);
+}
+.cancellation-summary .cancellation-confirm:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+.cancellation-empty {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    max-width: 38rem;
+}
+
+/* Policy text comes from the configured Markdown documents. */
+.legal-page {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: 8%;
+    align-items: start;
+}
+.legal-header h1 {
+    margin: 1.5rem 0;
+}
+.legal-header .policy-links {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+.legal-content {
+    max-width: 68ch;
+    padding-top: 1.5rem;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+}
+.legal-content :is(h1, h2, h3, h4) {
+    margin: 2em 0 0.75em;
+    font-family: inherit;
+    text-transform: none;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+}
+.legal-content h1 {
+    font-size: 1.75rem;
+}
+.legal-content h3 {
+    font-size: 1.25rem;
+}
+.legal-content :is(p, ul, ol, blockquote) {
+    margin-bottom: 1rem;
+}
+.legal-content > :first-child {
+    margin-top: 0;
+}
+.legal-content :is(ul, ol) {
+    padding-left: 1.5rem;
+}
+.legal-content li + li {
+    margin-top: 0.5rem;
+}
+.legal-content ul {
+    list-style: disc;
+}
+.legal-content ol {
+    list-style: decimal;
+}
+.legal-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.legal-content :is(pre, table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.legal-content :is(th, td) {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 1050px) {
+    .account-page h1:not(.legal-content *) {
+        font-size: 3.75rem;
+    }
+    .register-form,
+    .billing-layout {
+        column-gap: 5%;
+    }
+    .registration-fields {
+        padding-left: 8%;
+    }
+    .register-option {
+        padding: 0.875rem;
+    }
+    .billing-summary {
+        padding: 1.5rem;
+    }
+}
+@media (max-width: 850px) {
+    .register-page,
+    .legal-page {
+        max-width: 36rem;
+    }
+    .register-page {
+        padding-top: 2.5rem;
+    }
+    .register-form,
+    .billing-layout,
+    .legal-page {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: 2.25rem;
+    }
+    .registration-fields,
+    .billing-summary,
+    .payment-overview,
+    .cancellation-details {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    .registration-fields {
+        padding: 0;
+        border: none;
+    }
+    .register-plans {
+        margin-top: 1.5rem;
+    }
+    .legal-content {
+        padding-top: 0;
+    }
+    .payment-heading,
+    .cancellation-heading {
+        padding-block: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+@media (max-width: 760px) {
+    .auth-layout {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: var(--gutter);
+    }
+    .auth-content {
+        width: min(100%, 27rem);
+        margin: 0;
+        padding-block: 3rem;
+    }
+    .auth-image {
+        display: none;
+    }
+}
+@media (max-width: 540px) {
+    .account-page h1:not(.legal-content *) {
+        font-size: 3.25rem;
+    }
+    .account-page h2 {
+        font-size: 1.375rem;
+    }
+    .account-wrap {
+        padding-block: 1.5rem 4rem;
+    }
+    .register-page {
+        padding-top: 2.25rem;
+    }
+    .register-options {
+        --plan-gap: 0.625rem;
+    }
+    .register-option {
+        padding: 0.75rem;
+    }
+    .register-option > span:first-of-type {
+        font-size: 0.9375rem;
+    }
+    .account-page .button {
+        padding-inline: 1rem;
+    }
+    .billing-summary {
+        padding: 1.25rem;
+    }
+}
+@media (max-width: 380px) {
+    .register-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .register-option {
+        grid-template-columns: 1fr auto auto;
+        gap: 0.75rem;
+    }
+    .register-price {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .register-price strong {
+        font-size: 1rem;
+    }
+    .register-option input[type='radio'] {
+        grid-column: 3;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .account-page h1:not(.legal-content *) {
+        animation: account-title 420ms var(--motion-ease);
+    }
+    .account-fields,
+    .verify-actions,
+    .signed-in-account,
+    .billing-summary,
+    .legal-content {
+        animation: account-arrival 320ms 60ms var(--motion-ease) backwards;
+    }
+    .account-page .notice,
+    .payment-history,
+    .cancellation-empty {
+        animation: account-arrival 220ms var(--motion-ease);
+    }
+    .account-fields label {
+        transition: color 160ms;
+    }
+    .account-fields label:focus-within,
+    .password-group:has(input:focus) label {
+        color: var(--accent);
+    }
+    .account-back svg {
+        transition: transform 240ms var(--motion-ease);
+    }
+    .account-back:is(:hover, :focus-visible) svg {
+        transform: translateX(-4px);
+    }
+    .payment-feature-check path,
+    .password-toggle path:last-child {
+        stroke-dasharray: 1;
+        animation: account-draw 300ms var(--check-delay, 0ms) var(--motion-ease)
+            backwards;
+    }
+
+    /* One highlight follows the native selection, including keyboard changes. */
+    .register-options {
+        position: relative;
+        isolation: isolate;
+    }
+    .register-options::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: calc((100% - var(--plan-gap)) / 2);
+        border-radius: 0.5rem;
+        background: var(--accent-soft);
+        pointer-events: none;
+        transition: transform 300ms var(--motion-ease);
+    }
+    .register-options:has(.register-option:last-child :checked)::before {
+        transform: translateX(calc(100% + var(--plan-gap)));
+    }
+    .register-option {
+        position: relative;
+    }
+    .register-option:has(:checked) {
+        background: transparent;
+    }
+    .register-next strong {
+        animation: account-price 400ms var(--motion-ease);
+    }
+    @media (max-width: 380px) {
+        .register-options {
+            grid-auto-rows: 1fr;
+        }
+        .register-options::before {
+            width: 100%;
+            height: calc((100% - var(--plan-gap)) / 2);
+        }
+        .register-options:has(.register-option:last-child :checked)::before {
+            transform: translateY(calc(100% + var(--plan-gap)));
+        }
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .legal-page::before {
+            content: '';
+            position: fixed;
+            inset: 0 0 auto;
+            height: 3px;
+            background: var(--accent);
+            z-index: 31;
+            pointer-events: none;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: policy-progress linear both;
+            animation-timeline: scroll(root block);
+        }
+    }
+}
+@keyframes account-title {
+    from {
+        clip-path: inset(0 0 90%);
+        transform: translateY(0.25em);
+    }
+    to {
+        clip-path: inset(-0.15em);
+    }
+}
+@keyframes account-arrival {
+    from {
+        opacity: 0.35;
+        transform: translateY(8px);
+    }
+}
+@keyframes account-price {
+    from {
+        color: var(--accent);
+        transform: translateY(0.25em);
+    }
+}
+@keyframes account-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+@keyframes policy-progress {
+    to {
+        transform: scaleX(1);
+    }
+}

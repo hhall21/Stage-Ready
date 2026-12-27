@@ -31,7 +31,7 @@ const business = computed(() => page.props.business);
     display: flex;
     flex-wrap: wrap;
     gap: 12px 24px;
-    color: #bdbdbd;
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
 }
@@ -43,6 +43,6 @@ const business = computed(() => page.props.business);
     text-underline-offset: 4px;
 }
 .policy-links a:hover {
-    color: #fff;
+    color: var(--accent);
 }
 </style>

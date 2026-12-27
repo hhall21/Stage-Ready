@@ -51,9 +51,13 @@ async function signOut() {
 }
 </script>
 <template>
-    <AuthShell title="Join your coach" heading="YOUR COACHING&#10;STARTS HERE.">
+    <AuthShell
+        title="Join your coach"
+        :heading="invitation ? 'Join your coach' : 'Invitation unavailable'"
+        back-to-login
+    >
         <template v-if="invitation">
-            <p class="form-help">
+            <p class="auth-intro">
                 {{ invitation.coach }} has invited {{ invitation.name }} to
                 Stage-Ready. Your workspace is available immediately after you
                 join.
@@ -79,7 +83,7 @@ async function signOut() {
                     :href="
                         '/login?next=' + encodeURIComponent('/join/' + token)
                     "
-                    >Sign in to accept ↗</Link
+                    >Sign in to accept</Link
                 >
             </template>
             <template v-else-if="!existingAccount && page.props.auth.user">
@@ -91,7 +95,7 @@ async function signOut() {
                     Sign out
                 </button>
             </template>
-            <form v-else class="auth-fields" @submit.prevent="accept">
+            <form v-else class="account-fields" @submit.prevent="accept">
                 <template v-if="!existingAccount">
                     <label
                         >Create password<input
@@ -105,7 +109,7 @@ async function signOut() {
                     /></label>
                     <p id="join-password-help" class="form-help">
                         Use at least 12 characters, with uppercase and lowercase
-                        letters and a number. Maximum 72 bytes; accented
+                        letters and a number. Maximum 72 bytes. Accented
                         characters and emoji use more than one byte.
                     </p>
                     <label
@@ -120,7 +124,6 @@ async function signOut() {
                 </template>
                 <button class="button" :disabled="busy">
                     {{ busy ? 'Joining…' : 'Accept invitation' }}
-                    <span aria-hidden="true">↗</span>
                 </button>
                 <p class="form-help">
                     Accepting gives {{ invitation.coach }} access to your

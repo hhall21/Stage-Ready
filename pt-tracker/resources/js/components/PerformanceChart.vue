@@ -137,7 +137,7 @@ function xTick(fraction: number) {
                         :x2="width - 28"
                         :y1="222 - fraction * 192"
                         :y2="222 - fraction * 192"
-                        stroke="#333"
+                        stroke="var(--line)"
                     />
                     <text x="44" :y="226 - fraction * 192" text-anchor="end">
                         {{
@@ -166,6 +166,7 @@ function xTick(fraction: number) {
                     <path
                         v-for="(path, index) in segments"
                         :key="index"
+                        class="chart-trace"
                         :d="path"
                         fill="none"
                         stroke="var(--chart-accent)"
@@ -195,7 +196,9 @@ function xTick(fraction: number) {
                         :cy="reading.cy"
                         :r="selectedId === reading.id ? 6 : 4"
                         fill="var(--chart-accent)"
-                        :stroke="selectedId === reading.id ? 'white' : 'none'"
+                        :stroke="
+                            selectedId === reading.id ? 'var(--text)' : 'none'
+                        "
                         stroke-width="1.5"
                         pointer-events="none"
                     />

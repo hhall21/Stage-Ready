@@ -42,6 +42,11 @@ installation. For databases created from legacy SQL, read the
 | Coach or client workspace | `/dashboard`           |
 | Administrator portal      | `/admin`               |
 
+The homepage uses fictional data for its 12-week progress chart and coaching
+examples. Visitors can compare plans at `/#pricing` and select a discipline
+to prefill the registration form. The site remembers the theme in the browser
+and respects the device's reduced-motion preference.
+
 For frontend development, run `npm run dev` in a second terminal. Keep
 `php artisan queue:listen` running to retry file-cleanup jobs. After setup,
 `composer run dev` starts the Laravel server, queue listener and frontend server

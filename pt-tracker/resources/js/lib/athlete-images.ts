@@ -1,14 +1,10 @@
-import athlete from '../../artwork/stage-athlete.svg';
-import equipment from '../../artwork/training-equipment.svg';
+import backstage from '../../artwork/backstage-powerlifter.webp';
+import bodybuilding from '../../artwork/bodybuilding-trophy.webp';
+import powerlifting from '../../artwork/powerlifting-trophy.webp';
+import hero from '../../artwork/strength.webp';
 
-// Original Stage-Ready artwork, published with versioned asset URLs.
-export const athleteImages: Record<
-    'hero' | 'login' | 'dashboard' | 'detail' | 'front',
-    string | null
-> = {
-    hero: athlete,
-    login: athlete,
-    dashboard: equipment,
-    detail: equipment,
-    front: athlete,
+export const athleteImages = {
+    hero,
+    backstage,
+    trophies: { bodybuilding, powerlifting },
 };

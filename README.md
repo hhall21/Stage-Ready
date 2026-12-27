@@ -7,6 +7,8 @@ check-ins in the same platform.
 
 ## Features
 
+- Interactive examples of client progress, training, nutrition, check-ins and
+  competition prep on the public homepage. No account is needed to explore them.
 - Separate coach and client workspaces, with private records and role-based access.
 - Public coach registration and automatic monthly Stripe subscriptions: £6 GBP
   for powerlifting or £8 GBP for bodybuilding.
@@ -42,6 +44,7 @@ yet have a public form.
 ## Documentation
 
 - [Application setup and development](pt-tracker/README.md)
+- [Interface design and themes](DESIGN.md)
 - [Stripe billing and data retention](pt-tracker/docs/BILLING.md)
 - [API reference](pt-tracker/docs/API.md)
 - [Training analytics](pt-tracker/docs/TRAINING_ANALYTICS.md)

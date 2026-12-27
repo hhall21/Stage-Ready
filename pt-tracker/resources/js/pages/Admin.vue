@@ -92,6 +92,10 @@ async function loadAccounts(page = 1) {
         loading.value = false;
     }
 }
+function clearFilters() {
+    search.value = role.value = status.value = '';
+    void loadAccounts();
+}
 async function createCoach() {
     busy.value = true;
     error.value = '';
@@ -197,13 +201,23 @@ onMounted(() => loadAccounts());
     <main id="main-content" class="admin-page" tabindex="-1">
         <header class="admin-heading">
             <div>
-                <p class="eyebrow">STAGE-READY ADMINISTRATION</p>
-                <h1>People. Access. Ready to coach.</h1>
+                <h1>Account management</h1>
                 <p>Create coach accounts and manage access to Stage-Ready.</p>
             </div>
             <a href="#create-coach" class="button button-small"
-                >Add a coach <span aria-hidden="true">+</span></a
-            >
+                >Add a coach
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M4 12h16m-8-8v16" /></svg
+            ></a>
         </header>
 
         <p v-if="error" class="notice" role="alert">{{ error }}</p>
@@ -224,8 +238,7 @@ onMounted(() => loadAccounts());
             >
                 <div class="admin-section-heading">
                     <div>
-                        <p class="eyebrow">MEMBER DIRECTORY</p>
-                        <h2 id="accounts-title">Accounts</h2>
+                        <h2 id="accounts-title">Member directory</h2>
                     </div>
                     <span v-if="results" class="admin-count"
                         >{{ results.users.total }}
@@ -277,6 +290,14 @@ onMounted(() => loadAccounts());
                 </p>
                 <p v-else-if="accounts.length === 0" class="admin-empty">
                     No accounts match these filters.
+                    <button
+                        type="button"
+                        class="text-link"
+                        :disabled="busy"
+                        @click="clearFilters"
+                    >
+                        Clear filters
+                    </button>
                 </p>
                 <ul v-else class="admin-account-list">
                     <li
@@ -367,7 +388,16 @@ onMounted(() => loadAccounts());
                                 class="text-link"
                                 :disabled="busy"
                                 :aria-label="`${account.is_active ? 'Deactivate' : 'Activate'} ${account.name}`"
-                                @click="pendingAccess = account"
+                                :aria-expanded="
+                                    pendingAccess?.id === account.id
+                                "
+                                :class="{ 'action-danger': account.is_active }"
+                                @click="
+                                    pendingAccess =
+                                        pendingAccess?.id === account.id
+                                            ? null
+                                            : account
+                                "
                             >
                                 {{
                                     account.is_active
@@ -461,7 +491,6 @@ onMounted(() => loadAccounts());
                     class="admin-card"
                     aria-labelledby="create-title"
                 >
-                    <p class="eyebrow">START COACHING</p>
                     <h2 id="create-title">Add a coach</h2>
                     <p class="form-help">
                         Create their account and send a link to choose a
@@ -516,8 +545,9 @@ onMounted(() => loadAccounts());
                     class="admin-card admin-setup"
                     aria-labelledby="setup-title"
                 >
-                    <p class="eyebrow">PASSWORD SETUP</p>
-                    <h2 id="setup-title">{{ setup.data.name }}</h2>
+                    <h2 id="setup-title">
+                        Password setup for {{ setup.data.name }}
+                    </h2>
                     <p class="form-help" role="status">
                         {{
                             setup.delivery === 'sent'
@@ -559,7 +589,6 @@ onMounted(() => loadAccounts());
                     class="admin-card admin-onboarding"
                     aria-labelledby="onboarding-title"
                 >
-                    <p class="eyebrow">FROM ACCOUNT TO CLIENT</p>
                     <h2 id="onboarding-title">How onboarding works</h2>
                     <ol>
                         <li>
@@ -594,335 +623,3 @@ onMounted(() => loadAccounts());
         </div>
     </main>
 </template>
-
-<style scoped>
-.admin-page {
-    max-width: 1520px;
-    margin: 0 auto;
-    padding: 56px 6vw 80px;
-    font-size: 16px;
-}
-.admin-heading,
-.admin-section-heading,
-.admin-account-top,
-.admin-pagination {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-.admin-heading {
-    align-items: flex-start;
-    margin-bottom: 36px;
-}
-.admin-heading h1 {
-    max-width: 22ch;
-    margin: 20px 0 16px;
-    font-size: clamp(32px, 4vw, 52px);
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-    font-weight: 500;
-}
-.admin-heading > div > p:last-child {
-    color: #b8b8b8;
-    line-height: 1.75;
-}
-.admin-heading > .button {
-    flex-shrink: 0;
-    margin-top: 32px;
-}
-.admin-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 32px 0 48px;
-    border-block: 1px solid var(--line);
-}
-.admin-stats > div {
-    padding: 28px 24px;
-    border-right: 1px solid var(--line);
-}
-.admin-stats > div:first-child {
-    padding-left: 0;
-}
-.admin-stats > div:last-child {
-    border-right: 0;
-}
-.admin-stats dt {
-    color: #b8b8b8;
-    font-size: 14px;
-    line-height: 1.6;
-}
-.admin-stats dd {
-    margin: 12px 0 0;
-    font-size: 38px;
-    font-weight: 500;
-    line-height: 1.2;
-}
-.admin-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
-    gap: 40px;
-    align-items: start;
-}
-.admin-layout > *,
-.admin-account-name {
-    min-width: 0;
-}
-.admin-section-heading {
-    margin-bottom: 24px;
-}
-.admin-page h2 {
-    margin: 10px 0 0;
-    font-size: 26px;
-    line-height: 1.3;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-}
-.admin-count {
-    color: #b8b8b8;
-    font-size: 14px;
-    white-space: nowrap;
-}
-.admin-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: end;
-    margin: 0 0 24px;
-}
-.admin-search {
-    grid-column: 1 / -1;
-}
-.admin-filters > button {
-    grid-column: 1 / -1;
-    justify-self: start;
-}
-.admin-page label {
-    min-width: 0;
-    font-size: 15px;
-    line-height: 1.6;
-}
-.admin-page input,
-.admin-page :deep(select) {
-    min-height: 48px;
-    font-size: 16px;
-}
-.admin-page .form-help {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #b8b8b8;
-}
-.admin-account-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.admin-account {
-    padding: 26px 0;
-    border-top: 1px solid var(--line);
-}
-.admin-account-name h3 {
-    margin: 0 0 8px;
-    font-size: 19px;
-    line-height: 1.4;
-    font-weight: 500;
-}
-.admin-account-name p {
-    margin: 0;
-    color: #b8b8b8;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-.admin-account-top {
-    align-items: flex-start;
-}
-.admin-status {
-    flex-shrink: 0;
-    border: 1px solid rgb(var(--dropdown-blue) / 50%);
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #acd1ff;
-    background: rgb(var(--dropdown-blue) / 8%);
-}
-.admin-status.inactive {
-    border-color: #555;
-    color: #bbb;
-    background: #151515;
-}
-.admin-account-details {
-    display: flex;
-    gap: 10px 20px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-top: 18px;
-    color: #aaa;
-    font-size: 14px;
-    line-height: 1.7;
-}
-.admin-badge {
-    color: #fff;
-    border: 1px solid #555;
-    padding: 1px 8px;
-}
-.admin-account-actions,
-.admin-confirm-actions {
-    display: flex;
-    gap: 16px 28px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-top: 18px;
-}
-.admin-account-actions .text-link,
-.admin-confirm-actions .text-link {
-    min-height: 44px;
-    font-size: 14px;
-}
-.admin-confirm {
-    margin-top: 20px;
-    padding: 20px;
-    border: 1px solid rgb(var(--dropdown-blue) / 50%);
-    background: rgb(var(--dropdown-blue) / 5%);
-}
-.admin-confirm p {
-    margin: 0;
-    line-height: 1.8;
-}
-.admin-pagination {
-    padding: 24px 0;
-    border-block: 1px solid var(--line);
-    font-size: 14px;
-}
-.admin-pagination button {
-    min-height: 44px;
-}
-.admin-empty {
-    padding: 32px 0;
-    border-block: 1px solid var(--line);
-    color: #b8b8b8;
-    line-height: 1.8;
-}
-.admin-access-note {
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-}
-.admin-sidebar {
-    display: grid;
-    gap: 28px;
-}
-.admin-card {
-    padding: 28px;
-    background: #0b0b0b;
-    border: 1px solid var(--line);
-    scroll-margin-top: 120px;
-}
-.admin-card > .form-help {
-    margin-block: 16px 24px;
-}
-.admin-create-form {
-    display: grid;
-    gap: 24px;
-    margin-top: 28px;
-}
-.admin-create-form .form-help {
-    margin: -8px 0 0;
-}
-.admin-create-form > .button {
-    width: 100%;
-    justify-content: center;
-}
-.admin-setup {
-    border-color: rgb(var(--dropdown-blue) / 65%);
-}
-.admin-setup h2 {
-    overflow-wrap: anywhere;
-}
-.admin-setup label {
-    margin: 20px 0;
-}
-.admin-setup .form-help {
-    margin-block: 20px;
-}
-.admin-setup .text-link {
-    min-height: 44px;
-}
-.admin-onboarding ol {
-    margin: 28px 0 0;
-    padding-left: 22px;
-}
-.admin-onboarding li {
-    padding-left: 8px;
-    margin-bottom: 24px;
-    line-height: 1.7;
-}
-.admin-onboarding li:last-child {
-    margin-bottom: 0;
-}
-.admin-onboarding strong {
-    font-weight: 500;
-}
-.admin-onboarding li p {
-    margin: 8px 0 0;
-    color: #aaa;
-    font-size: 14px;
-    line-height: 1.8;
-}
-@media (max-width: 1000px) {
-    .admin-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 36px;
-    }
-    .admin-sidebar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-    }
-    .admin-setup {
-        grid-column: 1 / -1;
-        grid-row: 1;
-    }
-}
-@media (max-width: 640px) {
-    .admin-page {
-        padding: 32px 6vw 64px;
-    }
-    .admin-heading {
-        flex-direction: column;
-        gap: 0;
-    }
-    .admin-heading > .button {
-        margin-top: 20px;
-    }
-    .admin-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-bottom: 36px;
-    }
-    .admin-stats > div {
-        padding: 20px 16px;
-    }
-    .admin-stats > div:nth-child(odd) {
-        padding-left: 0;
-    }
-    .admin-stats > div:nth-child(even) {
-        border-right: 0;
-    }
-    .admin-stats > div:nth-child(-n + 2) {
-        border-bottom: 1px solid var(--line);
-    }
-    .admin-stats dd {
-        font-size: 32px;
-    }
-    .admin-sidebar {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .admin-card {
-        padding: 24px;
-    }
-    .admin-account-top {
-        gap: 12px;
-    }
-    .admin-pagination {
-        gap: 12px;
-    }
-}
-</style>

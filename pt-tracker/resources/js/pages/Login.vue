@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import AthleteVisual from '@/components/AthleteVisual.vue';
-import SiteHeader from '@/components/SiteHeader.vue';
-import { athleteImages } from '@/lib/athlete-images';
+import AuthShell from '@/components/AuthShell.vue';
 import { api, message } from '@/lib/tracker-api';
 import type { TrackerUser } from '@/lib/tracker-api';
 import type { AccountNavigation } from '@/types';
@@ -13,6 +11,7 @@ const props = withDefaults(
 );
 const email = ref('');
 const password = ref('');
+const showPassword = ref(false);
 const busy = ref(false);
 const error = ref('');
 async function login() {
@@ -38,65 +37,82 @@ async function login() {
 }
 </script>
 <template>
-    <Head title="Member login" />
-    <SiteHeader skip-target="#main-content" />
-    <main id="main-content" class="login-layout" tabindex="-1">
-        <section class="login-copy" data-section="overview">
-            <p class="eyebrow">STAGE-READY</p>
-            <h1 class="sign-in-title">Sign in to your workspace</h1>
-            <p class="sign-in-intro">
-                Access your training plans, check-ins and coaching records.
+    <AuthShell title="Member login" heading="Sign in">
+        <p class="auth-intro">
+            Open your training plans, check-ins and coaching records.
+        </p>
+        <form class="account-fields" @submit.prevent="login">
+            <p v-if="passwordReset" class="notice" role="status">
+                Password updated. Sign in with your new password.
             </p>
-            <form class="login-form" @submit.prevent="login">
-                <p v-if="passwordReset" class="notice" role="status">
-                    Password updated. Sign in with your new password.
-                </p>
-                <p v-if="error" class="notice" role="alert">{{ error }}</p>
-                <label
-                    >Email address<input
-                        v-model="email"
-                        type="email"
-                        autocomplete="username"
-                        required
-                        placeholder="you@example.com"
-                /></label>
-                <label
-                    >Password<input
-                        v-model="password"
-                        type="password"
-                        autocomplete="current-password"
-                        required
-                        placeholder="Enter your password"
-                /></label>
-                <button class="button" :disabled="busy">
-                    {{ busy ? 'Signing in…' : 'Sign in' }}
-                </button>
-                <p class="form-help">
+            <p v-if="error" class="notice" role="alert">{{ error }}</p>
+            <label>
+                Email address
+                <input
+                    v-model="email"
+                    name="email"
+                    type="email"
+                    autocomplete="username"
+                    required
+                    placeholder="you@example.com"
+                />
+            </label>
+            <div class="password-group">
+                <div class="password-label">
+                    <label for="login-password">Password</label>
                     <Link href="/forgot-password" class="text-link"
                         >Forgot your password?</Link
                     >
-                </p>
-                <p class="form-help">
-                    Clients: use the invitation from your coach to join.
-                </p>
-            </form>
-        </section>
-        <AthleteVisual :src="athleteImages.login" />
-    </main>
+                </div>
+                <div class="password-input">
+                    <input
+                        id="login-password"
+                        v-model="password"
+                        name="password"
+                        :type="showPassword ? 'text' : 'password'"
+                        autocomplete="current-password"
+                        required
+                    />
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        :aria-label="
+                            showPassword ? 'Hide password' : 'Show password'
+                        "
+                        aria-controls="login-password"
+                        @click="showPassword = !showPassword"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                            />
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                v-if="showPassword"
+                                d="m3 3 18 18"
+                                pathLength="1"
+                            />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button class="button" :disabled="busy">
+                {{ busy ? 'Signing in…' : 'Sign in' }}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+            </button>
+        </form>
+        <div class="auth-footer">
+            <p>
+                New coach?
+                <Link href="/register" class="text-link"
+                    >Create an account</Link
+                >
+            </p>
+            <p class="form-help">
+                Clients join using the invitation from their coach.
+            </p>
+        </div>
+    </AuthShell>
 </template>
-
-<style scoped>
-.login-copy .sign-in-title {
-    max-width: 14ch;
-    margin-block: 24px;
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-}
-.sign-in-intro {
-    max-width: 36ch;
-    font-size: 16px;
-    line-height: 1.75;
-}
-</style>

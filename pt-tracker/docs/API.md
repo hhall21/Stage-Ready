@@ -533,19 +533,17 @@ that decrease is consistent instead of treating a single reading as a trend.
 Run `php artisan migrate` on an already-baselined database to add the mesocycle
 tables and workout linkage. This incremental migration preserves existing data.
 
-## Website pages and photographs
+## Website pages and artwork
 
-The public page is at `/`, member login at `/login`, and the authenticated
-client/coach workspace at `/dashboard`. The interface uses dark backgrounds and
-white text on desktop and mobile. Check-ins and workouts connect to the tracker
-API; coaches select their assigned client in the workspace.
+The public homepage at `/` uses fictional examples for its progress chart and
+coaching previews. The plan links preselect a discipline for visitors at
+`/register?discipline=powerlifting` or `/register?discipline=bodybuilding`.
+Members sign in at `/login` and access their records at `/dashboard`, where
+coaches can select an assigned client.
 
-Five bodybuilding photographs from `resources` are imported through
-`resources/js/lib/athlete-images.ts` and published by Vite. Portraits appear on
-the home and login pages, the wide back photograph appears on the dashboard,
-and two additional poses appear in the home-page gallery. The page and form
-backgrounds share a near-black shade; image blending and soft edge fades remove
-visible rectangular boundaries while preserving the full poses.
+Vite publishes the [decorative artwork](../resources/artwork/README.md) with the
+frontend. Client check-in photos use [private photo storage](PHOTOS.md) and
+require authorisation to view.
 
 ## Staging deployment
 

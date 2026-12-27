@@ -203,14 +203,6 @@ onMounted(loadRecords);
         <p v-if="loading" class="loading-message" role="status">
             Loading records…
         </p>
-        <EndOfDayNutrition
-            data-section="nutrition"
-            v-if="selected"
-            :key="'nutrition-check-in-' + selected"
-            :client-id="selected"
-            :can-edit="canCheckIn"
-            @saved="loadRecords"
-        />
         <form
             v-if="canCheckIn"
             id="check-form"
@@ -315,6 +307,14 @@ onMounted(loadRecords);
                 @updated="Object.assign(savedPosingCheck!, $event)"
             />
         </div>
+        <EndOfDayNutrition
+            data-section="nutrition"
+            v-if="selected"
+            :key="'nutrition-check-in-' + selected"
+            :client-id="selected"
+            :can-edit="canCheckIn"
+            @saved="loadRecords"
+        />
         <div class="section-bar">
             <h2>
                 {{

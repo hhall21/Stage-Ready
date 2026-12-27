@@ -1,14 +1,18 @@
 # Stage-Ready artwork
 
-These two SVG illustrations were created for Stage-Ready. They contain no
-photographs, traced celebrity images or external assets. The website uses them
-as decorative visuals with the same dark fades as its interface.
+The four WebP images were generated for Stage-Ready using OpenAI ImageGen.
+They are decorative and contain no client uploads.
 
-The homepage also draws original posing and squat scenes in
-`resources/js/components/HeroAthletes.vue`. Their joint positions and SVG paths
-follow the page's scroll progress. A supplied posing GIF was used as a movement
-reference; the website renders its own vector figures.
+- `strength.webp` appears at the top of the homepage.
+- `backstage-powerlifter.webp` shows a lifter waiting behind the curtain in
+  **How it works** and on the sign-in screen.
+- `powerlifting-trophy.webp` and `bodybuilding-trophy.webp` illustrate the
+  respective coach plans.
 
-Do not add third-party photographs without a recorded redistribution licence
-and any required permission. Private client pose photos belong in protected
-upload storage, never in these source assets.
+Vite bundles these public assets through [athlete-images.ts](../js/lib/athlete-images.ts).
+Keep private client poses in protected upload storage. Only add third-party
+photographs with a recorded redistribution licence and any required permission.
+
+The display typeface is Alumni Sans, distributed under the
+[SIL Open Font License 1.1](../fonts/alumnisans-OFL.txt). The Laravel Vite
+plugin supplies Instrument Sans for body text.

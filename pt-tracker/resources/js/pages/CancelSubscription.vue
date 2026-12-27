@@ -89,14 +89,28 @@ onMounted(load);
             >{{ page.props.auth.navigation.label }}</Link
         >
     </SiteHeader>
-    <main id="main-content" class="cancellation-page" tabindex="-1">
-        <Link href="/payment" class="text-link cancellation-back"
-            ><span aria-hidden="true">&larr;</span> Back to billing</Link
+    <main
+        id="main-content"
+        class="account-page account-wrap cancellation-page"
+        tabindex="-1"
+    >
+        <Link href="/payment" class="text-link account-back"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12H4m7 7-7-7 7-7" />
+            </svg>
+            Back to billing</Link
         >
         <header class="cancellation-heading">
-            <p class="eyebrow">STAGE-READY MEMBERSHIP</p>
-            <h1>Cancel your subscription.</h1>
-            <p>
+            <h1>
+                {{
+                    ended
+                        ? 'Subscription ended'
+                        : scheduled
+                          ? 'Cancellation scheduled'
+                          : 'Cancel your subscription'
+                }}
+            </h1>
+            <p v-if="canCancel">
                 Stop automatic renewal of your {{ plan?.price_label }} monthly
                 {{ plan?.label.toLowerCase() }} coach membership.
             </p>
@@ -121,7 +135,7 @@ onMounted(load);
                     >Return to billing</Link
                 >
             </div>
-            <div v-else class="cancellation-layout">
+            <div v-else class="billing-layout cancellation-layout">
                 <section
                     class="cancellation-details"
                     aria-labelledby="details-title"
@@ -129,7 +143,7 @@ onMounted(load);
                     <h2 id="details-title">What happens next</h2>
                     <ol class="cancellation-timeline">
                         <li>
-                            <h3>Your paid access continues</h3>
+                            <h3>Paid access</h3>
                             <p
                                 v-if="
                                     billing.has_access && billing.paid_through
@@ -192,13 +206,10 @@ onMounted(load);
                     </ol>
                 </section>
                 <aside
-                    class="cancellation-summary"
+                    class="billing-summary cancellation-summary"
                     aria-labelledby="summary-title"
                 >
-                    <p class="eyebrow">YOUR SUBSCRIPTION</p>
-                    <h2 id="summary-title">
-                        Stage-Ready {{ billing.label }} coach access
-                    </h2>
+                    <h2 id="summary-title">{{ billing.label }} coach access</h2>
                     <p class="cancellation-price">
                         {{ billing.price_label }} <span>per month</span>
                     </p>
@@ -277,161 +288,3 @@ onMounted(load);
         </template>
     </main>
 </template>
-
-<style scoped>
-.cancellation-page {
-    max-width: 1260px;
-    margin: 0 auto;
-    padding: 40px 6vw 80px;
-    font-size: 16px;
-}
-.cancellation-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-}
-.cancellation-heading {
-    margin: 36px 0 40px;
-}
-.cancellation-heading h1 {
-    margin: 20px 0;
-    font-size: clamp(34px, 4.5vw, 54px);
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-    font-weight: 500;
-}
-.cancellation-heading > p:last-child {
-    color: #bbb;
-    line-height: 1.8;
-}
-.cancellation-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
-    gap: 48px;
-    align-items: start;
-    margin-top: 32px;
-}
-.cancellation-layout > * {
-    min-width: 0;
-}
-.cancellation-page h2 {
-    margin: 0 0 24px;
-    font-size: 25px;
-    font-weight: 500;
-    line-height: 1.4;
-}
-.cancellation-timeline {
-    margin: 0;
-    padding: 0 0 0 24px;
-}
-.cancellation-timeline li {
-    padding: 0 0 28px 12px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--line);
-}
-.cancellation-timeline li:last-child {
-    margin-bottom: 0;
-}
-.cancellation-timeline h3 {
-    margin: 0 0 12px;
-    font-weight: 500;
-    font-size: 18px;
-    line-height: 1.6;
-}
-.cancellation-timeline p {
-    color: #bbb;
-    margin: 12px 0 0;
-    line-height: 1.85;
-    overflow-wrap: anywhere;
-}
-.cancellation-summary {
-    position: sticky;
-    top: 120px;
-    border: 1px solid var(--line);
-    background: #0b0b0b;
-    padding: 28px;
-}
-.cancellation-summary h2 {
-    margin-top: 16px;
-}
-.cancellation-price {
-    font-size: 44px;
-    margin: 24px 0;
-}
-.cancellation-price span {
-    font-size: 16px;
-    color: #bbb;
-}
-.cancellation-dates {
-    margin: 24px 0;
-    border-top: 1px solid var(--line);
-}
-.cancellation-dates > div {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-}
-.cancellation-dates dt {
-    color: #aaa;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-.cancellation-dates dd {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.8;
-}
-.cancellation-explanation {
-    line-height: 1.85;
-    margin: 24px 0;
-}
-.cancellation-confirm {
-    width: 100%;
-    justify-content: center;
-    min-height: 48px;
-}
-.cancellation-return {
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    min-height: 44px;
-    margin: 20px 0;
-}
-.cancellation-summary .form-help {
-    color: #aaa;
-    font-size: 14px;
-    line-height: 1.85;
-}
-.cancellation-loading,
-.cancellation-empty p {
-    line-height: 1.85;
-    color: #bbb;
-}
-.cancellation-empty {
-    padding: 32px 0;
-    border-block: 1px solid var(--line);
-}
-.cancellation-empty .button {
-    margin-top: 24px;
-}
-@media (max-width: 850px) {
-    .cancellation-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-    }
-    .cancellation-summary {
-        position: static;
-    }
-}
-@media (max-width: 540px) {
-    .cancellation-page {
-        padding-top: 24px;
-    }
-    .cancellation-heading {
-        margin-top: 24px;
-    }
-    .cancellation-summary {
-        padding: 24px;
-    }
-}
-</style>

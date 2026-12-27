@@ -186,7 +186,11 @@ onMounted(load);
                 The scheduled workout determines the suggested day type. You can
                 view either meal plan below.
             </p>
-            <div class="row-actions">
+            <div
+                class="row-actions day-switch"
+                role="group"
+                aria-label="Meal plan type"
+            >
                 <button
                     class="text-link"
                     :aria-pressed="dayType === 'training'"
@@ -228,7 +232,8 @@ onMounted(load);
                     :key="index"
                     class="meal-prescription"
                 >
-                    <h3>{{ meal.time }} · {{ meal.name }}</h3>
+                    <time :datetime="meal.time">{{ meal.time }}</time>
+                    <h3>{{ meal.name }}</h3>
                     <p class="record-notes">{{ meal.foods }}</p>
                     <p class="form-help">
                         {{ meal.calories ?? '—' }} kcal · Protein
